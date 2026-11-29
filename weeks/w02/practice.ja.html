@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja"><head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "practice.html", "en": "practice.en.html", "zh": "practice.zh.html", "ja": "practice.ja.html", "uz": "practice.uz.html", "ru": "practice.ru.html", "vi": "practice.vi.html"}, "cur": "ja", "auto": true, "key": "smart_product_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>同じプロンプト、違う答え — 数字の入った答えから検算せよ — スマート製造研究室 実習レポート</title>
+<meta name="description" content="スマート製造第2週の実習レポート — 教案の製造事例6つを回す方法と、数字の入った期待出力の例2つを検算した結果を、博士がまとめます。">
+<meta property="og:title" content="同じプロンプト、違う答え — 数字の入った答えから検算せよ — スマート製造研究室 実習レポート">
+<meta property="og:description" content="スマート製造第2週の実習レポート — 教案の製造事例6つを回す方法と、数字の入った期待出力の例2つを検算した結果を、博士がまとめます。">
+<meta property="og:image" content="https://adminmrobo.github.io/smart_product/img/w02.webp">
+<meta name="author" content="Ahn Sangsun">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lab.css">
+
+<!-- lab-kg:head -->
+<meta name="citation_title" content="同じプロンプト、違う答え — 数字の入った答えから検算せよ">
+<meta name="dc.title" content="同じプロンプト、違う答え — 数字の入った答えから検算せよ">
+<meta name="dc.date" content="2026-11-13">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="スマート製造研究室">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="practice.html"><link rel="alternate" hreflang="en" href="practice.en.html"><link rel="alternate" hreflang="zh-CN" href="practice.zh.html"><link rel="alternate" hreflang="ja" href="practice.ja.html"><link rel="alternate" hreflang="uz" href="practice.uz.html"><link rel="alternate" hreflang="ru" href="practice.ru.html"><link rel="alternate" hreflang="vi" href="practice.vi.html"><link rel="alternate" hreflang="x-default" href="practice.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body data-root="../../" class="report">
+<nav class="top" aria-label="このページの目次"><a class="logo" href="../../index.html">スマート製造 <b>研究室</b></a><div class="links"><a href="#summary">Summary</a><a href="#sec-r2-1">はじめに</a><a href="#sec-r2-2">背景</a><a href="#sec-r2-3">方法</a><a href="#sec-r2-4">結果</a><a href="#sec-r2-5">反論</a><a href="#sec-r2-6">意義と限界</a><a href="#kgx">索引</a></div></nav><div id="prog"></div>
+<header class="hero"><div class="wrap">
+<span class="eyebrow">第2週 実習レポート・生成AIの原理・製造事例6</span>
+<h1>同じプロンプト、違う答え — 数字の入った答えから検算せよ</h1>
+<p class="lead">教案の6事例を実際に回すときに、何を観察し何を疑うべきかをまとめました。特に数字の入った「期待出力の例」2つを検算したところ、どちらも数字が少しずつずれていました。</p>
+<div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+<img data-who="doc" data-mood="e07" alt="資料を広げて説明する博士" style="width:140px;height:140px;border-radius:16px;border:2px solid var(--c-doc);background:var(--panel2)">
+<p style="color:var(--muted);font-size:14px;max-width:560px">このレポートは博士が一人で案内します。数字はすべて授業用の仮想データを直接計算した値で、実際の企業・工場の数値ではありません。<br>表示：<span class="fact">事実</span>データで確認 · <span class="interp">解釈</span>博士の読み方 · <span class="guess">推測</span>まだ検証していないこと</p>
+</div></div></header>
+<main class="wrap"><div class="rlayout"><nav class="rtoc" aria-label="章の目次"><a href="#summary">Summary</a><a href="#sec-r2-1">はじめに</a><a href="#sec-r2-2">背景</a><a href="#sec-r2-3">方法</a><a href="#sec-r2-4">結果</a><a href="#sec-r2-5">反論</a><a href="#sec-r2-6">意義と限界</a><a href="index.html">← 第2週の本文へ</a></nav><div>
+<section class="first" id="summary"><h2>Summary</h2><p class="key">教案の期待出力例のうち数字の入った2つ（不良の組み合わせ87%、振動0.70g・14:25）を検算したところ、どちらも計算と表記がずれていました。</p><ul><li><span class="fact">事実</span> 事例4の「38件/44件 = 87%」は実際には86.4%です（<a href="#tab-r2-1">表1</a>）。</li><li><span class="fact">事実</span> 事例5の振動4点（0.15→0.40g）を直線でつなぐと、14:28は約0.82g、0.50g到達は約14:24です。例示は0.70g、14:25でした（<a href="#fig-r2-1">図1</a>）。</li><li><span class="interp">解釈</span> なめらかな文より、まず数字が間違っています。検収は数字の入った行から行うのが効率的です。</li></ul><figure class="fig" id="fig-r2-1" style="margin:16px 0"><div class="cap">[図1] 振動ログの4点と直線の延長 — 例示答えの0.70gとの差</div><div class="cwrap"><svg data-w="r2-vib" role="img" aria-label="14時20分から23分までの振動値4点と直線の延長。14時28分の直線値0.82g、例示答え0.70g、閾値0.5gの線"></svg></div><div class="src">出典：スマート製造第2週の教案 事例5の入力ログ、著者計算（最小二乗直線）</div></figure></section>
+<section id="sec-r2-1"><h2>はじめに — なぜ例示答えを検算したのか</h2><div class="memo"><img data-who="doc" data-mood="e08" alt="" aria-hidden="true"><div><b>博士のメモ</b><p style="margin:4px 0 0">皆さん、教案の「期待出力」を正解表として使いたい気持ちは分かります。でもそれも結局、AIが出しそうな答えの形を見せる例なんです。</p></div></div><p>第2週の実習は6事例をQWEN・ChatGPT・Gemini・Claudeに実際に入れてみることです。私が先にやったのは、回す前に教案の例示を検算することでした。</p><p>このレポートが答える問いは3つです。① 6事例をどのプロンプトで回すか　② 数字の入った例示答えは正しいか　③ なら検収をどこから始めるか。</p></section>
+<section id="sec-r2-2"><h2>背景 — AIは計算機ではなく次の言葉を選ぶ</h2><p>本文2.6で見たように、LLMは次のトークンを確率で選びます。「87%」という文字も計算結果ではなく、その場所に自然なトークンなのかもしれません。</p><p>だから比率・傾向・時刻のように計算で確かめられる数字は、人が計算し直す必要があります。このレポートはその方法を示します。</p><div class="memo"><img data-who="doc" data-mood="e09" alt="" aria-hidden="true"><div><b>博士のメモ</b><p style="margin:4px 0 0">分かりにくい点がもう一つ。最近のAIは計算ツールをつけて正確に計算することもあります。それでも「ツールを使ったか」は答えだけを見ても分かりません。</p></div></div></section>
+<section id="sec-r2-3"><h2>方法 — 6つのプロンプトと2つの検算</h2><p>事例ごとのプロンプトは教案のままです。事例5にだけ「自分で点検せよ」という4番の依頼を加えました。コピーしてそのまま使えます。</p><h3>事例1 · 作業指示書 → トークン → 5行要約（QWEN）</h3><div class="prompt" data-raw="#역할
+너는 제조 현장 작업지시서를 신입 작업자용으로 정리하는 도우미다.
+#입력
+&quot;B7-2203 케이블 2.5m×4가닥 압착. 단자 HSG-A8P. 인출력 시험 5V/10mA 이상 — 불량 허용 0/100.&quot;
+#요청
+1) 위 문장에서 부품·수치·단위를 각각 한 조각(토큰)으로 분리해 나열.
+2) 총 몇 조각인지 세기.
+3) 그 조각들을 다시 조합해 신입 작업자용 5줄 요약.">#役割
+あなたは製造現場の作業指示書を新人作業者向けに整理する補助役です。
+#入力
+&quot;B7-2203 ケーブル 2.5m×4本 圧着。端子 HSG-A8P。引張力試験 5V/10mA以上 — 不良許容 0/100。&quot;
+#依頼
+1) 上の文から部品・数値・単位をそれぞれ1つのパーツ（トークン）に分けて並べる。
+2) 全部で何パーツかを数える。
+3) そのパーツを組み直して新人向けの5行要約にする。</div><h3>事例2 · 「震え」の2つの文（ChatGPT）</h3><div class="prompt" data-raw="# 프롬프트 A
+&quot;1라인 모터에서 떨림이 심하고 진동이 커졌어. 원인 3가지 추정해줘.&quot;
+
+# 프롬프트 B
+&quot;1라인 작업자가 손 떨림이 심해 정밀 작업이 어려워. 원인 3가지 추정해줘.&quot;"># プロンプトA
+&quot;1ラインのモーターで震えがひどく、振動が大きくなった。原因の候補を3つ推定して。&quot;
+
+# プロンプトB
+&quot;1ラインの作業者が手の震えがひどく、精密作業が難しい。原因の候補を3つ推定して。&quot;</div><h3>事例3 · 4言語の安全表示（Gemini）</h3><div class="prompt" data-raw="#역할
+너는 다국적 작업자 대상 산업 안전 표지판 번역 도우미다.
+#요청
+다음 표지 문구를 한국어 · 영어 · 베트남어 · 중국어 네 언어로 번역해 표로 정리:
+① &quot;고압 · 접근 금지&quot; ② &quot;회전체 주의&quot; ③ &quot;화학물질 취급&quot;
+번역 후 각 언어에서 「위험」에 해당하는 단어를 굵게 표시해라.">#役割
+あなたは多国籍の作業者向け産業安全表示の翻訳補助役です。
+#依頼
+次の表示文を、韓国語・英語・ベトナム語・中国語の4言語に翻訳し表にまとめてください：
+① &quot;高電圧・立入禁止&quot; ② &quot;回転体注意&quot; ③ &quot;化学物質取扱い&quot;
+翻訳後、各言語で「危険」にあたる単語を太字にしてください。</div><h3>事例4 · 不良500件の隠れた組み合わせ（Claude）</h3><p style="font-size:14px;color:var(--muted)">原資料のツール名「CLADE」は、このレポートでは「Claude」と書き換えています。添付ファイルは教案の例示名で、授業データの代わりに本文の対決用の仮想500件を使っても構いません。</p><div class="prompt" data-raw="# 첨부
+quality_report_2025Q3.csv (500행 · 컬럼: 날짜, 시간, 라인, 작업자, 재료 로트, 결함 종류)
+# 요청
+1) 데이터에서 2개 이상 조건이 함께 나타날 때 불량률이 급증하는 패턴 3개를 찾아라.
+2) 각 패턴에 대해 (조건 조합 · 불량률 · 발생 건수)를 표로.
+3) 각 패턴에 대한 가설적 원인과 확인 방법 제시."># 添付
+quality_report_2025Q3.csv（500行 · 列: 日付、時刻、ライン、作業者、材料ロット、欠陥の種類）
+# 依頼
+1) データで2つ以上の条件が同時に現れると不良率が急上昇するパターンを3つ見つけよ。
+2) 各パターンについて（条件の組み合わせ · 不良率 · 発生件数）を表にせよ。
+3) 各パターンについて、仮説的な原因と確認方法を示せ。</div><h3>事例5 · 振動ログの次の値（ChatGPT）</h3><div class="prompt" data-raw="#역할
+너는 설비 진동 데이터를 분석해 다음 값을 예측하는 정비 도우미다.
+# 입력 로그
+14:20 → 0.15g / 14:21 → 0.22g / 14:22 → 0.31g / 14:23 → 0.40g
+# 요청
+1) 5분 뒤(14:28) 진동값을 확률 분포로 3가지 시나리오 제시 (낙관·중립·비관)
+2) 임계값 0.50g 도달 예상 시각을 계산
+3) 현재 시점에서 정비반장이 취해야 할 행동 3가지
+4) (추가) 1)과 2)의 숫자를 직선 추세로 다시 계산해 서로 맞는지 스스로 점검하라.">#役割
+君は設備の振動データを分析し、次の値を予測する保全アシスタントだ。
+# 入力ログ
+14:20 → 0.15g / 14:21 → 0.22g / 14:22 → 0.31g / 14:23 → 0.40g
+# 依頼
+1) 5分後（14:28）の振動値を、確率分布で3つのシナリオ（楽観・中立・悲観）で示せ。
+2) 閾値0.50gに達する予想時刻を計算せよ。
+3) 現時点で保全班長が取るべき行動を3つ挙げよ。
+4)（追加）1)と2)の数字を直線トレンドで計算し直し、互いに合っているか自分で点検せよ。</div><h3>事例6 · 議事録10ページ → 決定5行（Gemini）</h3><div class="prompt" data-raw="# 첨부
+weekly_quality_meeting_2025W37.pdf (10페이지)
+# 요청
+1) 회의록을 5줄로 요약 — 결정 사항만.
+2) 요약 시 가장 무겁게 반영한 단어 10개를 나열.
+3) 반대로 거의 무시한 단어 5개도 나열.
+4) 결정 사항 각각에 담당자 · 기한 표로 정리."># 添付
+weekly_quality_meeting_2025W37.pdf（10ページ）
+# 依頼
+1) 議事録を5行で要約せよ — 決定事項だけ。
+2) 要約で最も重く反映した単語を10個挙げよ。
+3) 逆にほとんど無視した単語を5個挙げよ。
+4) 決定事項ごとに、担当者・期限を表にせよ。</div><p>検算は2つです。① 比率の検算：分子÷分母を計算し直す。② 傾向の検算：4点に最小二乗直線を当てはめ、同じ時刻の値を読む。</p></section>
+<section id="sec-r2-4"><h2>結果 — 数字の答え2つ、どちらもずれていた</h2><h3 id="sec-r2-4-1">結果1 · 比率の表記が四捨五入と合わない</h3><div class="fig" id="tab-r2-1"><div class="cap"><표 1> 事例4 期待出力の比率の検算（単位：件、%）</div><div class="tw"><table class="tb"><tr><th>パターン</th><th>例示の表記</th><th>分子/分母</th><th>計算し直し</th><th>差</th></tr><tr><td>金曜15〜17時・新人・ロットB</td><td class=n>87%</td><td>38 / 44</td><td class=n>86.4%</td><td>+0.6%p</td></tr><tr><td>月曜8〜10時・ライン3・22℃未満</td><td class=n>64%</td><td>表記なし</td><td>検算不可</td><td>—</td></tr><tr><td>夜勤・ロットC・湿度70%以上</td><td class=n>52%</td><td>表記なし</td><td>検算不可</td><td>—</td></tr></table></div><div class="src">出典：スマート製造第2週の教案 事例4-B期待出力、著者計算</div></div><p><span class="fact">事実</span> 38 ÷ 44 = 0.8636なので四捨五入すると86%です。87%は計算と合いません。残りの2パターンは件数がないので検算できません。</p><p><span class="interp">解釈</span> 0.6%ptは小さく見えます。しかし「分母を書いていない比率」が2つもあることのほうが大きな問題と読めます。プロンプトに「不良率は必ず件数/全体を併記せよ」を入れる必要があります。</p><h3 id="sec-r2-4-2">結果2 · シナリオの値が傾向と合わない</h3><div class="fig" id="tab-r2-2"><div class="cap"><표 2> 事例5 期待出力と直線傾向の比較（単位：g、時刻）</div><div class="tw"><table class="tb"><tr><th>項目</th><th>例示答え</th><th>直線傾向（著者計算）</th><th>差</th></tr><tr><td>毎分の上昇</td><td>0.09g</td><td>0.083g</td><td>+0.007g</td></tr><tr><td>14:28 中立シナリオ</td><td>0.70g</td><td>0.82g</td><td>−0.12g</td></tr><tr><td>0.50g到達時刻</td><td>約14:25</td><td>約14:24（14:24:07）</td><td>約1分遅く気づく</td></tr></table></div><div class="src">出典：スマート製造第2週の教案 事例5-B、著者計算（最小二乗直線：傾き0.083g/分、切片0.146g）</div></div><p><span class="fact">事実</span> 例示答えは自分で「毎分0.09g上昇」と書いていますが、この速さなら14:28は0.40 + 5 × 0.09 = 0.85gです。同じ答えの中でも「中立0.70g」と合いません。</p><p><span class="interp">解釈</span> このレポートは、この差を「中立」という言葉に引っ張られた表現と読みます。数字そのものより「線形に持続」という言葉と値が互いに合わない点が検収のポイントです。</p><p class="key">数字の入った行は文章より先に、同じ答えの中の他の数字と合うかを見ます。</p><div class="memo"><img data-who="doc" data-mood="e16" alt="" aria-hidden="true"><div><b>博士のメモ</b><p style="margin:4px 0 0">閾値への到達が1分遅れるのは、現場では小さくありません。アラームの時刻が1分遅れるということですから。</p></div></div></section>
+<section id="sec-r2-5"><h2>反論と別の説明</h2><p><span class="interp">解釈</span> 1つ目の反論：例示は説明用だから精密である必要はない。そのとおりです。だからこのレポートは教案が間違っていると言うのではなく、「AIが出しそうな答えもこのようにずれる」という練習材料として使います。</p><p><span class="interp">解釈</span> 2つ目の反論：振動は直線ではなく加速するかもしれない。その場合14:28の値は0.82gより大きいはずです。いずれにしても0.70gは「線形に持続」という説明と合いません。</p><p><span class="guess">推測</span> 実際のAIに事例5を回すと、4番の「自己点検」の依頼があるときに数字の一貫性が良くなるかもしれません。授業で一緒に確かめてみるとよいと思います。</p></section>
+<section id="sec-r2-6"><h2>意義と限界</h2><p>意義：検収を「すべてやり直す」ではなく「数字の行から、同じ答えの中の数字同士で」と絞ると、時間が大きく減ります。</p><p>限界：① 検算したのは教案の例示2つだけです。② 実際のAIを回した結果ではありません。③ 振動は4点しかないので、傾向そのものが不確かです。</p><div class="memo"><img data-who="doc" data-mood="e09" alt="" aria-hidden="true"><div><b>博士のメモ</b><p style="margin:4px 0 0">来週は数字がずっと多い時系列が出てきます。今日の習慣がそのまま使えます。</p></div></div><p>次回予告：第3週の実習レポートでは、食品工場の84か月の販売から季節指数12個を直接求め、教案の1.87・2.6を検算します。</p></section>
+<section id="refs"><h2>参考文献・データ出典</h2><ol><li>安相善（アン・サンソン）、「スマート製造 第2週 第1章 生成AIの概念・作動原理」講義教案（ver10）、2026 — 事例1〜6</li><li>このレポートの計算：事例4の比率、事例5の最小二乗直線 — 著者計算（ブラウザ内の計算と同じ）</li></ol></section>
+<section id="kgx"><p style="color:var(--muted)">以下はこのレポートの知識索引と、ダウンロード用のファイル一式です。</p></section></div></div></main>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念・方法・生物との対応・主張・未解決の問いを一か所にまとめた。検索し、項目を押して隣接関係を見て、「解説へ戻る」で本文に戻る。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典つきでファイルにダウンロードする。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使う。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "w02-practice", "nodes": [{"id": "lab:work/ahn2026smw02r", "type": "Work", "label": {"ko": "안상선 (2026) 스마트 제조 w02 실습 계산", "en": "", "ja": "安相善 (2026) スマート製造 w02 実習計算"}, "page": "w02-practice", "anchor": "#refs", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "match": []}, {"id": "lab:claim/sm-w02-finding", "type": "Claim", "label": {"ko": "교안 기대 출력 예시 중 숫자가 든 두 답(불량 조합 87%, 진동 0.70g·14:25)을 검산하니, 두 곳 모두 계산과 표기가 어긋났습니다.", "en": "", "ja": "教案の期待出力例のうち数字の入った2つ（不良の組み合わせ87%、振動0.70g・14:25）を検算したところ、どちらも計算と表記がずれていました。"}, "page": "w02-practice", "anchor": "#summary", "level": 4, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "교안 기대 출력 예시 중 숫자가 든 두 답(불량 조합 87%, 진동 0.70g·14:25)을 검산하니, 두 곳 모두 계산과 표기가 어긋났습니다.", "ja": "教案の期待出力例のうち数字の入った2つ（不良の組み合わせ87%、振動0.70g・14:25）を検算したところ、どちらも計算と表記がずれていました。"}, "source": [{"ref": "ahn2026smw02r", "loc": "Summary"}]}, {"id": "lab:dataset/sm-w02", "type": "Dataset", "label": {"ko": "수업 데이터 (가상)", "en": "", "ja": "授業データ（仮想）"}, "page": "w02-practice", "anchor": "#sec-r2-3", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "이 리포트가 계산에 쓴 수업용 데이터", "ja": "このレポートが計算に使った授業用データ"}}, {"id": "lab:method/sm-w02", "type": "Method", "label": {"ko": "방법 — 방법 — 여섯 프롬프트와 두 가지 검산", "en": "", "ja": "方法 — 方法 — 6つのプロンプトと2つの検算"}, "page": "w02-practice", "anchor": "#sec-r2-3", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "방법 — 여섯 프롬프트와 두 가지 검산", "ja": "方法 — 6つのプロンプトと2つの検算"}}, {"id": "lab:limit/sm-w02", "type": "Limitation", "label": {"ko": "의의와 한계", "en": "", "ja": "意義と限界"}, "page": "w02-practice", "anchor": "#sec-r2-6", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "가상 데이터·작은 표본 등 리포트가 밝힌 한계", "ja": "仮想データ・小標本など、レポートが明記した限界"}}, {"id": "lab:question/sm-w02", "type": "Question", "label": {"ko": "추측·후속 과제", "en": "", "ja": "推測・今後の課題"}, "page": "w02-practice", "anchor": "#sec-r2-5", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "반론과 다른 설명 장의 추측", "ja": "反論と別の説明の章での推測"}}, {"id": "lab:claim/sm-w02-alt", "type": "Claim", "label": {"ko": "반론과 다른 설명", "en": "", "ja": "反論と別の説明"}, "page": "w02-practice", "anchor": "#sec-r2-5", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "같은 결과를 달리 설명하는 길", "ja": "同じ結果を別の角度から説明する道筋"}}, {"id": "lab:claim/sm-w02-ev1", "type": "Claim", "label": {"ko": "사례 4의 \"38건/44건 = 87%\"는 실제로 86.4%입니다(표 1).", "en": "", "ja": "事例4の「38件/44件 = 87%」は実際には86.4%です（表1）。"}, "page": "w02-practice", "anchor": "#summary", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "사실 사례 4의 \"38건/44건 = 87%\"는 실제로 86.4%입니다(표 1).", "ja": "事実 事例4の「38件/44件 = 87%」は実際には86.4%です（表1）。"}, "source": [{"ref": "ahn2026smw02r", "loc": "Summary"}]}, {"id": "lab:claim/sm-w02-ev2", "type": "Claim", "label": {"ko": "사례 5의 진동 네 점(0.15→0.40g)을 직선으로 이으면 14:28은 약 0.82g, 0.50g 도달은 약 14:24입니다. 예시는 0.70g, 14:25였습니다(그림 1).", "en": "", "ja": "事例5の振動4点（0.15→0.40g）を直線でつなぐと、14:28は約0.82g、0.50g到達は約14:24です。例示は0.70g、14:25でした（図1）。"}, "page": "w02-practice", "anchor": "#summary", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "사실 사례 5의 진동 네 점(0.15→0.40g)을 직선으로 이으면 14:28은 약 0.82g, 0.50g 도달은 약 14:24입니다. 예시는 0.70g, 14:25였습니다(그림 1).", "ja": "事実 事例5の振動4点（0.15→0.40g）を直線でつなぐと、14:28は約0.82g、0.50g到達は約14:24です。例示は0.70g、14:25でした（図1）。"}, "source": [{"ref": "ahn2026smw02r", "loc": "Summary"}]}, {"id": "lab:claim/sm-w02-ev3", "type": "Claim", "label": {"ko": "매끄러운 문장보다 숫자가 먼저 틀립니다. 검수는 숫자가 든 줄부터 하는 것이 효율적입니다.", "en": "", "ja": "なめらかな文より、まず数字が間違っています。検収は数字の入った行から行うのが効率的です。"}, "page": "w02-practice", "anchor": "#summary", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "해석 매끄러운 문장보다 숫자가 먼저 틀립니다. 검수는 숫자가 든 줄부터 하는 것이 효율적입니다.", "ja": "解釈 なめらかな文より、まず数字が間違っています。検収は数字の入った行から行うのが効率的です。"}, "source": [{"ref": "ahn2026smw02r", "loc": "Summary"}]}], "edges": [{"s": "lab:claim/sm-w02-finding", "p": "lab:assertedIn", "o": "lab:work/ahn2026smw02r", "anchor": "#summary", "confidence": "high"}, {"s": "lab:method/sm-w02", "p": "lab:evaluatedOn", "o": "lab:dataset/sm-w02", "anchor": "#sec-r2-3", "confidence": "high"}, {"s": "lab:method/sm-w02", "p": "lab:supports", "o": "lab:claim/sm-w02-finding", "anchor": "#sec-r2-4", "confidence": "high"}, {"s": "lab:claim/sm-w02-finding", "p": "lab:hasLimitation", "o": "lab:limit/sm-w02", "anchor": "#sec-r2-6", "confidence": "high"}, {"s": "lab:claim/sm-w02-finding", "p": "lab:raises", "o": "lab:question/sm-w02", "anchor": "#sec-r2-5", "confidence": "high"}, {"s": "lab:claim/sm-w02-alt", "p": "lab:contrastsWith", "o": "lab:claim/sm-w02-finding", "anchor": "#sec-r2-5", "confidence": "medium"}, {"s": "lab:method/sm-w02", "p": "lab:broader", "o": "lab:topic/smart-manufacturing-w02", "anchor": "#sec-r2-3", "confidence": "high"}, {"s": "lab:claim/sm-w02-ev1", "p": "lab:supports", "o": "lab:claim/sm-w02-finding", "anchor": "#summary", "confidence": "high"}, {"s": "lab:claim/sm-w02-ev2", "p": "lab:supports", "o": "lab:claim/sm-w02-finding", "anchor": "#summary", "confidence": "high"}, {"s": "lab:claim/sm-w02-ev3", "p": "lab:supports", "o": "lab:claim/sm-w02-finding", "anchor": "#summary", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/", "prov": "http://www.w3.org/ns/prov#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#"}, "@graph": [{"@id": "urn:lab:page/w02-R", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "같은 프롬프트, 다른 답 — 숫자가 든 답부터 검산하라", "schema:inLanguage": ["ko"], "schema:dateCreated": "2026-11-13", "schema:version": "1.0", "dct:isPartOf": "스마트 제조 연구실", "schema:about": [{"@id": "lab:claim/sm-w02-finding"}], "schema:educationalLevel": "입문", "schema:learningResourceType": "finding report", "dct:source": [{"@id": "lab:work/ahn2026smw02r"}]}, {"@id": "lab:work/ahn2026smw02r", "@type": ["lab:Work", "schema:ScholarlyArticle"], "skos:prefLabel": [{"@value": "안상선 (2026) 스마트 제조 w02 실습 계산", "@language": "ko"}, {"@value": "", "@language": "en"}], "lab:level": 2, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#refs"}, {"@id": "lab:claim/sm-w02-finding", "@type": ["lab:Claim", "schema:Claim"], "skos:prefLabel": [{"@value": "교안 기대 출력 예시 중 숫자가 든 두 답(불량 조합 87%, 진동 0.70g·14:25)을 검산하니, 두 곳 모두 계산과 표기가 어긋났습니다.", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "교안 기대 출력 예시 중 숫자가 든 두 답(불량 조합 87%, 진동 0.70g·14:25)을 검산하니, 두 곳 모두 계산과 표기가 어긋났습니다.", "@language": "ko"}], "lab:level": 4, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#summary", "lab:assertedIn": [{"@id": "lab:work/ahn2026smw02r"}], "prov:wasDerivedFrom": [{"@id": "lab:work/ahn2026smw02r"}], "lab:hasLimitation": [{"@id": "lab:limit/sm-w02"}], "lab:raises": [{"@id": "lab:question/sm-w02"}]}, {"@id": "lab:dataset/sm-w02", "@type": ["lab:Dataset", "schema:Dataset"], "skos:prefLabel": [{"@value": "수업 데이터 (가상)", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "이 리포트가 계산에 쓴 수업용 데이터", "@language": "ko"}], "lab:level": 2, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#sec-r2-3"}, {"@id": "lab:method/sm-w02", "@type": ["lab:Method", "skos:Concept"], "skos:prefLabel": [{"@value": "방법 — 방법 — 여섯 프롬프트와 두 가지 검산", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "방법 — 여섯 프롬프트와 두 가지 검산", "@language": "ko"}], "lab:level": 2, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#sec-r2-3", "lab:evaluatedOn": [{"@id": "lab:dataset/sm-w02"}], "lab:supports": [{"@id": "lab:claim/sm-w02-finding"}], "lab:broader": [{"@id": "lab:topic/smart-manufacturing-w02"}], "skos:broader": [{"@id": "lab:topic/smart-manufacturing-w02"}]}, {"@id": "lab:limit/sm-w02", "@type": ["lab:Limitation", "skos:Concept"], "skos:prefLabel": [{"@value": "의의와 한계", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "가상 데이터·작은 표본 등 리포트가 밝힌 한계", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#sec-r2-6"}, {"@id": "lab:question/sm-w02", "@type": ["lab:Question", "schema:Question"], "skos:prefLabel": [{"@value": "추측·후속 과제", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "반론과 다른 설명 장의 추측", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#sec-r2-5"}, {"@id": "lab:claim/sm-w02-alt", "@type": ["lab:Claim", "schema:Claim"], "skos:prefLabel": [{"@value": "반론과 다른 설명", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "같은 결과를 달리 설명하는 길", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "medium", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#sec-r2-5", "lab:contrastsWith": [{"@id": "lab:claim/sm-w02-finding"}]}, {"@id": "lab:claim/sm-w02-ev1", "@type": ["lab:Claim", "schema:Claim"], "skos:prefLabel": [{"@value": "사례 4의 \"38건/44건 = 87%\"는 실제로 86.4%입니다(표 1).", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "사실 사례 4의 \"38건/44건 = 87%\"는 실제로 86.4%입니다(표 1).", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#summary", "lab:supports": [{"@id": "lab:claim/sm-w02-finding"}]}, {"@id": "lab:claim/sm-w02-ev2", "@type": ["lab:Claim", "schema:Claim"], "skos:prefLabel": [{"@value": "사례 5의 진동 네 점(0.15→0.40g)을 직선으로 이으면 14:28은 약 0.82g, 0.50g 도달은 약 14:24입니다. 예시는 0.70g, 14:25였습니다(그림 1).", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "사실 사례 5의 진동 네 점(0.15→0.40g)을 직선으로 이으면 14:28은 약 0.82g, 0.50g 도달은 약 14:24입니다. 예시는 0.70g, 14:25였습니다(그림 1).", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#summary", "lab:supports": [{"@id": "lab:claim/sm-w02-finding"}]}, {"@id": "lab:claim/sm-w02-ev3", "@type": ["lab:Claim", "schema:Claim"], "skos:prefLabel": [{"@value": "매끄러운 문장보다 숫자가 먼저 틀립니다. 검수는 숫자가 든 줄부터 하는 것이 효율적입니다.", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "해석 매끄러운 문장보다 숫자가 먼저 틀립니다. 검수는 숫자가 든 줄부터 하는 것이 효율적입니다.", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "medium", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#summary", "lab:supports": [{"@id": "lab:claim/sm-w02-finding"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ahn2026smw02r","type":"dataset","title":"스마트 제조 w02 실습 리포트 계산 (analysis/)","author":[{"family":"안","given":"상선"}],"issued":{"date-parts":[[2026]]},"lab":{"work":"lab:work/ahn2026smw02r","role":"primary","supports":[],"locs":[],"verified":{"title":true,"author":true,"year":true,"container":false,"pages":false,"doi":false},"checkedBy":"저자 강의 자료","checkedSource":"author"}}]</script>
+<script type="application/json" id="page-meta">{"title": "同じプロンプト、違う答え — 数字の入った答えから検算せよ", "number": "w02-R", "series": "スマート製造研究室", "about": ["lab:claim/sm-w02-finding"], "basedOn": ["ahn2026smw02r"], "educationalLevel": "입문", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "date": "2026-11-13", "version": "1.0", "language": ["ja"], "license": "", "url": "https://adminmrobo.github.io/smart_product/weeks/w02/practice.html", "registry": "KG_00_registry 0.2", "learningResourceType": "finding report", "seeAlso": "", "suggestedCitation": "安相善 (2026). 同じプロンプト、違う答え — 数字の入った答えから検算せよ. スマート製造研究室 w02-R, v1.0.", "title_ko": "같은 프롬프트, 다른 답 — 숫자가 든 답부터 검산하라", "series_ko": "스마트 제조 연구실", "suggestedCitation_ko": "안상선 (2026). 같은 프롬프트, 다른 답 — 숫자가 든 답부터 검산하라. 스마트 제조 연구실 w02-R, v1.0.", "translationOf": "practice.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><div class="navpn"><a href="index.html">← 第2週の本文へ</a><a href="../w03/index.html">第3週 生産実績の傾向分析 →</a></div><h3 style="margin-top:0">出典と表記</h3><table><tr><td>原資料</td><td>スマート製造 第2週 教案 §1.8 製造業の実習事例</td></tr><tr><td>計算</td><td>著者計算</td></tr></table><p>例示値・説明用モデル：教案の期待出力は例示であり、このレポートの比較はその例示同士の一貫性チェックです。</p><p>文・安尚先（<a href="https://www.ahnboat.xyz">www.ahnboat.xyz</a>）· (株)M-Robo 代表<br>キャラクターの名前・設定・絵 © 安尚先（<a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>）。許可なく使用できません。3D画面は three.js（MIT）を使っています。</p><p><a href="../../index.html">スマート製造研究室トップ</a></p></div></footer>
+<script>window.GL={};</script>
+<script>var W=window.W=window.W||{};
+
+W['r2-vib']=function(s){var v=[.15,.22,.31,.40],sl=.083,ic=.146;var L=[],A=[],B=[],C=[];for(var m=20;m<=30;m++){L.push('14:'+m);A.push(m<=23?v[m-20]:null);B.push(ic+sl*(m-20));C.push(m==28?.70:null);}Chart.line(s,{labels:L,series:[{name:'実測',color:'#5ee39c',values:A,dots:true},{name:'直線延長',color:'#f1b646',values:B,dash:'5 4'},{name:'例示答え(14:28)',color:'#f0604d',values:C,dots:true}],ref:.5,min:0,max:1.0,h:240});};
+
+</script>
+<script src="../../assets/lab.ja.js"></script><!-- lab-kg:script -->
+<script src="../../assets/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body></html>

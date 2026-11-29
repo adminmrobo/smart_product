@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "practice.html", "en": "practice.en.html", "zh": "practice.zh.html", "ja": "practice.ja.html", "uz": "practice.uz.html", "ru": "practice.ru.html", "vi": "practice.vi.html"}, "cur": "zh", "auto": true, "key": "smart_product_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>同一提示词，不同答案——先核对含数字的答案 —— 智能制造研究室实习报告</title>
+<meta name="description" content="智能制造第 2 周实习报告 —— 整理教材中六个制造案例的运行方法，以及对两个含数字的&quot;预期输出示例&quot;的核对结果，由博士整理。">
+<meta property="og:title" content="同一提示词，不同答案——先核对含数字的答案 —— 智能制造研究室实习报告">
+<meta property="og:description" content="智能制造第 2 周实习报告 —— 整理教材中六个制造案例的运行方法，以及对两个含数字的&quot;预期输出示例&quot;的核对结果，由博士整理。">
+<meta property="og:image" content="https://adminmrobo.github.io/smart_product/img/w02.webp">
+<meta name="author" content="Ahn Sangsun">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lab.css">
+
+<!-- lab-kg:head -->
+<meta name="citation_title" content="同一提示词，不同答案——先核对含数字的答案">
+<meta name="dc.title" content="同一提示词，不同答案——先核对含数字的答案">
+<meta name="dc.date" content="2026-11-13">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="智能制造实验室">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="practice.html"><link rel="alternate" hreflang="en" href="practice.en.html"><link rel="alternate" hreflang="zh-CN" href="practice.zh.html"><link rel="alternate" hreflang="ja" href="practice.ja.html"><link rel="alternate" hreflang="uz" href="practice.uz.html"><link rel="alternate" hreflang="ru" href="practice.ru.html"><link rel="alternate" hreflang="vi" href="practice.vi.html"><link rel="alternate" hreflang="x-default" href="practice.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans SC",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body data-root="../../" class="report">
+<nav class="top" aria-label="本页目录"><a class="logo" href="../../index.html">智能制造 <b>实验室</b></a><div class="links"><a href="#summary">摘要</a><a href="#sec-r2-1">引言</a><a href="#sec-r2-2">背景</a><a href="#sec-r2-3">方法</a><a href="#sec-r2-4">结果</a><a href="#sec-r2-5">反论</a><a href="#sec-r2-6">意义与局限</a><a href="#kgx">索引</a></div></nav><div id="prog"></div>
+<header class="hero"><div class="wrap">
+<span class="eyebrow">第 2 周实习报告 · 生成式 AI 原理 · 制造案例 6</span>
+<h1>同一提示词，不同答案——先核对含数字的答案</h1>
+<p class="lead">整理了直接运行教材六个案例时该观察什么、该怀疑什么。特别是含数字的两个"预期输出示例"，核对后发现两者的数字都有细微偏差。</p>
+<div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+<img data-who="doc" data-mood="e07" alt="博士边展示资料边讲解" style="width:140px;height:140px;border-radius:16px;border:2px solid var(--c-doc);background:var(--panel2)">
+<p style="color:var(--muted);font-size:14px;max-width:560px">本报告由博士独自讲解。所有数字都是教学用虚拟数据直接计算的结果，并非真实企业或工厂的数值。<br>标注：<span class="fact">事实</span>从数据中可确认 · <span class="interp">解释</span>博士的读法 · <span class="guess">推测</span>尚未验证的内容</p>
+</div></div></header>
+<main class="wrap"><div class="rlayout"><nav class="rtoc" aria-label="章节目录"><a href="#summary">摘要</a><a href="#sec-r2-1">引言</a><a href="#sec-r2-2">背景</a><a href="#sec-r2-3">方法</a><a href="#sec-r2-4">结果</a><a href="#sec-r2-5">反论</a><a href="#sec-r2-6">意义与局限</a><a href="index.html">← 返回第 2 周正文</a></nav><div>
+<section class="first" id="summary"><h2>Summary</h2><p class="key">核对教材预期输出示例中含数字的两个答案（不良组合 87%，振动 0.70g·14:25），两处都有计算和表述上的偏差。</p><ul><li><span class="fact">事实</span> 案例 4 的"38 件/44 件 = 87%"实际为 86.4%（<a href="#tab-r2-1">表 1</a>）。</li><li><span class="fact">事实</span> 案例 5 的振动四个点（0.15→0.40g）用直线连接，14:28 约为 0.82g，达到 0.50g 约在 14:24。示例给的是 0.70g、14:25（<a href="#fig-r2-1">图 1</a>）。</li><li><span class="interp">解释</span> 比起通顺的句子，数字往往先出错。核对时先看含数字的句子最有效率。</li></ul><figure class="fig" id="fig-r2-1" style="margin:16px 0"><div class="cap">[图 1] 振动记录四个点与直线延长——与示例答案 0.70g 的差距</div><div class="cwrap"><svg data-w="r2-vib" role="img" aria-label="14:20 至 14:23 的四个振动值及其直线延长线。14:28 直线值 0.82g，示例答案 0.70g，阈值 0.5g 线"></svg></div><div class="src">来源：智能制造第 2 周教材案例 5 输入记录，作者计算（最小二乘直线）</div></figure></section>
+<section id="sec-r2-1"><h2>引言——为什么要核对示例答案</h2><div class="memo"><img data-who="doc" data-mood="e08" alt="" aria-hidden="true"><div><b>博士的笔记</b><p style="margin:4px 0 0">各位，想把教材的"预期输出"当标准答案，这种心情我理解。但它归根结底也只是展示 AI 可能给出的答案形态的示例。</p></div></div><p>第 2 周实习是把六个案例直接输入 QWEN、ChatGPT、Gemini、Claude 运行。我先做的，是在运行之前先核对教材的示例。</p><p>本报告要回答三个问题：① 六个案例用什么提示词运行 ② 含数字的示例答案对不对 ③ 如果不对，核对应从哪里开始。</p></section>
+<section id="sec-r2-2"><h2>背景——AI 不是计算器，而是挑选下一个词</h2><p>正如正文 2.6 所见，LLM 按概率选择下一个词元。"87%"这个字符串，也可能不是计算结果，而只是那个位置上自然出现的词元。</p><p>因此，比例、趋势、时刻这类可以用计算确认的数字，必须由人重新计算。本报告将展示其方法。</p><div class="memo"><img data-who="doc" data-mood="e09" alt="" aria-hidden="true"><div><b>博士的笔记</b><p style="margin:4px 0 0">一个容易混淆的点：现在的 AI 有时会接入计算工具，从而算得准确。但仅看答案，无法判断它是否用了工具。</p></div></div></section>
+<section id="sec-r2-3"><h2>方法——六个提示词与两种核对</h2><p>各案例的提示词与教材相同。只在案例 5 加上了第 4 条"请自行检查"的要求。直接复制即可使用。</p><h3>案例 1 · 作业指示书 → 词元 → 5 行摘要（QWEN）</h3><div class="prompt" data-raw="#역할
+너는 제조 현장 작업지시서를 신입 작업자용으로 정리하는 도우미다.
+#입력
+&quot;B7-2203 케이블 2.5m×4가닥 압착. 단자 HSG-A8P. 인출력 시험 5V/10mA 이상 — 불량 허용 0/100.&quot;
+#요청
+1) 위 문장에서 부품·수치·단위를 각각 한 조각(토큰)으로 분리해 나열.
+2) 총 몇 조각인지 세기.
+3) 그 조각들을 다시 조합해 신입 작업자용 5줄 요약.">#角色
+你是为新人作业员整理制造现场作业指示书的助手。
+#输入
+&quot;B7-2203 线束 2.5m×4 根压接。端子 HSG-A8P。拉力测试 5V/10mA 以上——不良允许 0/100。&quot;
+#要求
+1) 将上句中的零件、数值、单位各自拆分为一个片段（词元）并列出。
+2) 数出共有多少个片段。
+3) 把这些片段重新组合成面向新人作业员的 5 行摘要。</div><h3>案例 2 · 两句"抖动" (ChatGPT)</h3><div class="prompt" data-raw="# 프롬프트 A
+&quot;1라인 모터에서 떨림이 심하고 진동이 커졌어. 원인 3가지 추정해줘.&quot;
+
+# 프롬프트 B
+&quot;1라인 작업자가 손 떨림이 심해 정밀 작업이 어려워. 원인 3가지 추정해줘.&quot;"># 提示词 A
+&quot;1 线电机抖动严重，振动增大了。请推测 3 个原因。&quot;
+
+# 提示词 B
+&quot;1 线作业员手抖得厉害，难以进行精细作业。请推测 3 个原因。&quot;</div><h3>案例 3 · 四种语言的安全标识牌 (Gemini)</h3><div class="prompt" data-raw="#역할
+너는 다국적 작업자 대상 산업 안전 표지판 번역 도우미다.
+#요청
+다음 표지 문구를 한국어 · 영어 · 베트남어 · 중국어 네 언어로 번역해 표로 정리:
+① &quot;고압 · 접근 금지&quot; ② &quot;회전체 주의&quot; ③ &quot;화학물질 취급&quot;
+번역 후 각 언어에서 「위험」에 해당하는 단어를 굵게 표시해라.">#角色
+你是面向多国籍作业员的产业安全标识翻译助手。
+#要求
+请将以下标识文字翻译成韩语、英语、越南语、中文四种语言并整理成表格：
+① &quot;高压 · 禁止靠近&quot; ② &quot;注意旋转体&quot; ③ &quot;化学品操作&quot;
+翻译后，请在各语言中用粗体标出表示"危险"的词。</div><h3>案例 4 · 500 件不良中隐藏的组合 (Claude)</h3><p style="font-size:14px;color:var(--muted)">本报告将原始资料中的工具名"CLADE"改为"Claude"。附件是教材的示例名称，也可以用本报告对决中的 500 件虚拟数据代替课堂数据。</p><div class="prompt" data-raw="# 첨부
+quality_report_2025Q3.csv (500행 · 컬럼: 날짜, 시간, 라인, 작업자, 재료 로트, 결함 종류)
+# 요청
+1) 데이터에서 2개 이상 조건이 함께 나타날 때 불량률이 급증하는 패턴 3개를 찾아라.
+2) 각 패턴에 대해 (조건 조합 · 불량률 · 발생 건수)를 표로.
+3) 각 패턴에 대한 가설적 원인과 확인 방법 제시."># 附件
+quality_report_2025Q3.csv（500行 · 列：日期、时间、产线、作业员、材料批号、缺陷类型）
+# 要求
+1) 在数据中找出：两个以上条件同时出现时不良率急剧上升的3种模式。
+2) 每种模式用表格列出（条件组合 · 不良率 · 发生件数）。
+3) 对每种模式提出假设性原因与确认方法。</div><h3>案例 5 · 振动记录的下一个值 (ChatGPT)</h3><div class="prompt" data-raw="#역할
+너는 설비 진동 데이터를 분석해 다음 값을 예측하는 정비 도우미다.
+# 입력 로그
+14:20 → 0.15g / 14:21 → 0.22g / 14:22 → 0.31g / 14:23 → 0.40g
+# 요청
+1) 5분 뒤(14:28) 진동값을 확률 분포로 3가지 시나리오 제시 (낙관·중립·비관)
+2) 임계값 0.50g 도달 예상 시각을 계산
+3) 현재 시점에서 정비반장이 취해야 할 행동 3가지
+4) (추가) 1)과 2)의 숫자를 직선 추세로 다시 계산해 서로 맞는지 스스로 점검하라.">#角色
+你是分析设备振动数据并预测下一个值的维护助手。
+# 输入日志
+14:20 → 0.15g / 14:21 → 0.22g / 14:22 → 0.31g / 14:23 → 0.40g
+# 要求
+1) 给出5分钟后（14:28）振动值的3种情景概率分布（乐观·中性·悲观）。
+2) 计算达到阈值0.50g的预计时刻。
+3) 站在当前时点，维护班长应采取的3项行动。
+4) （追加）用线性趋势重新计算1)与2)的数值，自行检查两者是否一致。</div><h3>案例 6 · 会议记录 10 页 → 5 行决定事项 (Gemini)</h3><div class="prompt" data-raw="# 첨부
+weekly_quality_meeting_2025W37.pdf (10페이지)
+# 요청
+1) 회의록을 5줄로 요약 — 결정 사항만.
+2) 요약 시 가장 무겁게 반영한 단어 10개를 나열.
+3) 반대로 거의 무시한 단어 5개도 나열.
+4) 결정 사항 각각에 담당자 · 기한 표로 정리."># 附件
+weekly_quality_meeting_2025W37.pdf（10页）
+# 要求
+1) 将会议纪要概括为五行——只保留决定事项。
+2) 列出概括时权重最大的10个词。
+3) 反过来，列出几乎被忽略的5个词。
+4) 将每项决定的负责人·期限整理成表格。</div><p>核对分两种：① 比例核对：用分子 ÷ 分母重新计算。② 趋势核对：对四个点拟合最小二乘直线，读取同一时刻的值。</p></section>
+<section id="sec-r2-4"><h2>结果——两个数字答案，两处都有偏差</h2><h3 id="sec-r2-4-1">结果 1 · 比例的表述与四舍五入不符</h3><div class="fig" id="tab-r2-1"><div class="cap"><표 1> 案例 4 预期输出的比例核对（单位：件，%）</div><div class="tw"><table class="tb"><tr><th>模式</th><th>示例表述</th><th>分子/分母</th><th>重新计算</th><th>差异</th></tr><tr><td>周五 15~17 时 · 新人 · 批次 B</td><td class=n>87%</td><td>38 / 44</td><td class=n>86.4%</td><td>+0.6%p</td></tr><tr><td>周一 08~10 时 · 线 3 · 低于 22℃</td><td class=n>64%</td><td>未标注</td><td>无法核对</td><td>—</td></tr><tr><td>夜班 · 批次 C · 湿度 70% 以上</td><td class=n>52%</td><td>未标注</td><td>无法核对</td><td>—</td></tr></table></div><div class="src">来源：智能制造第 2 周教材案例 4-B 预期输出，作者计算</div></div><p><span class="fact">事实</span> 38 ÷ 44 = 0.8636，四舍五入为 86%。87% 与计算不符。另两种模式没有件数，无法核对。</p><p><span class="interp">解释</span> 0.6 个百分点看似很小，但"没有写出分母的比例"就有两个，这个问题更大。提示词中应加入"不良率必须同时写出件数/总数"。</p><h3 id="sec-r2-4-2">结果 2 · 情景数值与趋势不符</h3><div class="fig" id="tab-r2-2"><div class="cap"><표 2> 案例 5 预期输出与直线趋势的比较（单位：g，时刻）</div><div class="tw"><table class="tb"><tr><th>项目</th><th>示例答案</th><th>直线趋势（作者计算）</th><th>差异</th></tr><tr><td>每分钟上升</td><td>0.09g</td><td>0.083g</td><td>+0.007g</td></tr><tr><td>14:28 中立情景</td><td>0.70g</td><td>0.82g</td><td>−0.12g</td></tr><tr><td>达到 0.50g 的时刻</td><td>约 14:25</td><td>约 14:24（14:24:07）</td><td>晚约 1 分钟才发现</td></tr></table></div><div class="src">来源：智能制造第 2 周教材案例 5-B，作者计算（最小二乘直线：斜率 0.083g/分，截距 0.146g）</div></div><p><span class="fact">事实</span> 示例答案自己写了"每分钟上升 0.09g"，按这个速度 14:28 应为 0.40 + 5 × 0.09 = 0.85g。同一答案中，"中立 0.70g"也与之不符。</p><p><span class="interp">解释</span> 本报告将这一差异解读为：被"中立"一词牵引出的表述。比起数字本身，"线性持续"这一说法与数值互相矛盾，才是核对重点。</p><p class="key">含数字的句子，先与同一答案中的其他数字是否一致，这一点要先于语句本身来检查。</p><div class="memo"><img data-who="doc" data-mood="e16" alt="" aria-hidden="true"><div><b>博士的笔记</b><p style="margin:4px 0 0">临界值晚 1 分钟才被发现，在现场并不小。警报时刻晚了 1 分钟啊。</p></div></div></section>
+<section id="sec-r2-5"><h2>反论与其他解释</h2><p><span class="interp">解释</span> 第一个反论：示例只是为了说明，不需要精确。这话有道理。因此本报告不说教材错了，而是把它当作"AI 可能给出的答案也会这样出错"的练习材料。</p><p><span class="interp">解释</span> 第二个反论：振动未必是直线，可能是加速的。那样 14:28 的值应比 0.82g 更大。无论哪种情况，0.70g 都与"线性持续"的说明不符。</p><p><span class="guess">推测</span> 若真把案例 5 交给实际 AI 运行，加上第 4 条"自行检查"要求后，数字的一致性可能会改善。这一点可以在课堂上一起验证。</p></section>
+<section id="sec-r2-6"><h2>意义与局限</h2><p>意义：不必"全部重做"，而是把范围缩小到"先看数字的行，再看同一答案内数字之间是否一致"，就能大幅节省时间。</p><p>局限：① 核对的只是教材的两个示例。② 不是实际运行 AI 的结果。③ 振动只有四个点，趋势本身就不确定。</p><div class="memo"><img data-who="doc" data-mood="e09" alt="" aria-hidden="true"><div><b>博士的笔记</b><p style="margin:4px 0 0">下周将出现数字多得多的时间序列。今天的习惯马上就能用上。</p></div></div><p>下期预告：第 3 周实习报告将使用食品工厂 84 个月的销售数据，亲自推算 12 个季节指数，并核对教材中的 1.87 与 2.6。</p></section>
+<section id="refs"><h2>参考文献 · 数据来源</h2><ol><li>安尚善，《智能制造第 2 周第 1 章 生成式 AI 的概念与工作原理》讲义（ver10），2026 —— 案例 1~6</li><li>本报告的计算：案例 4 比例、案例 5 最小二乘直线 —— 作者计算（与浏览器内计算一致）</li></ol></section>
+<section id="kgx"><p style="color:var(--muted)">下面是本报告的知识索引与下载包。</p></section></div></div></main>
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知识索引 — 在本页查找</h2>
+<p class="kgx-sub">本页出现的概念、方法、生物对应、主张与未解问题汇总于此。可搜索，点击条目查看邻接关系，用「前往说明」回到正文。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>本体·文献包 — 带走本页的知识</h2>
+<p class="kgx-sub">可把知识索引连同出处下载为文件。用于 Zotero（BibTeX·RIS）、Protégé（Turtle）、Neo4j·Gephi（CSV）、多页合并（kg.json）。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "w02-practice", "nodes": [{"id": "lab:work/ahn2026smw02r", "type": "Work", "label": {"ko": "안상선 (2026) 스마트 제조 w02 실습 계산", "en": "", "zh": "安尚善 (2026) 智能制造 w02 实习计算"}, "page": "w02-practice", "anchor": "#refs", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "match": []}, {"id": "lab:claim/sm-w02-finding", "type": "Claim", "label": {"ko": "교안 기대 출력 예시 중 숫자가 든 두 답(불량 조합 87%, 진동 0.70g·14:25)을 검산하니, 두 곳 모두 계산과 표기가 어긋났습니다.", "en": "", "zh": "核对教材预期输出示例中含数字的两个答案（不良组合 87%，振动 0.70g·14:25），两处都有计算和表述上的偏差。"}, "page": "w02-practice", "anchor": "#summary", "level": 4, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "교안 기대 출력 예시 중 숫자가 든 두 답(불량 조합 87%, 진동 0.70g·14:25)을 검산하니, 두 곳 모두 계산과 표기가 어긋났습니다.", "zh": "核对教材预期输出示例中含数字的两个答案（不良组合 87%，振动 0.70g·14:25），两处都有计算和表述上的偏差。"}, "source": [{"ref": "ahn2026smw02r", "loc": "Summary"}]}, {"id": "lab:dataset/sm-w02", "type": "Dataset", "label": {"ko": "수업 데이터 (가상)", "en": "", "zh": "课堂数据（虚拟）"}, "page": "w02-practice", "anchor": "#sec-r2-3", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "이 리포트가 계산에 쓴 수업용 데이터", "zh": "本报告计算所用的教学数据"}}, {"id": "lab:method/sm-w02", "type": "Method", "label": {"ko": "방법 — 방법 — 여섯 프롬프트와 두 가지 검산", "en": "", "zh": "方法 — 方法 — 六个提示词与两种核对"}, "page": "w02-practice", "anchor": "#sec-r2-3", "level": 2, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "방법 — 여섯 프롬프트와 두 가지 검산", "zh": "方法——六个提示词与两种核对"}}, {"id": "lab:limit/sm-w02", "type": "Limitation", "label": {"ko": "의의와 한계", "en": "", "zh": "意义与局限"}, "page": "w02-practice", "anchor": "#sec-r2-6", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "가상 데이터·작은 표본 등 리포트가 밝힌 한계", "zh": "虚拟数据、小样本等报告中说明的局限"}}, {"id": "lab:question/sm-w02", "type": "Question", "label": {"ko": "추측·후속 과제", "en": "", "zh": "推测与后续课题"}, "page": "w02-practice", "anchor": "#sec-r2-5", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "반론과 다른 설명 장의 추측", "zh": "反论章节中的推测"}}, {"id": "lab:claim/sm-w02-alt", "type": "Claim", "label": {"ko": "반론과 다른 설명", "en": "", "zh": "反论与其他解释"}, "page": "w02-practice", "anchor": "#sec-r2-5", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "같은 결과를 달리 설명하는 길", "zh": "对同一结果的另一种解释"}}, {"id": "lab:claim/sm-w02-ev1", "type": "Claim", "label": {"ko": "사례 4의 \"38건/44건 = 87%\"는 실제로 86.4%입니다(표 1).", "en": "", "zh": "案例 4 的\"38 件/44 件 = 87%\"实际为 86.4%（表 1）。"}, "page": "w02-practice", "anchor": "#summary", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "사실 사례 4의 \"38건/44건 = 87%\"는 실제로 86.4%입니다(표 1).", "zh": "事实 案例 4 的\"38 件/44 件 = 87%\"实际为 86.4%（表 1）。"}, "source": [{"ref": "ahn2026smw02r", "loc": "Summary"}]}, {"id": "lab:claim/sm-w02-ev2", "type": "Claim", "label": {"ko": "사례 5의 진동 네 점(0.15→0.40g)을 직선으로 이으면 14:28은 약 0.82g, 0.50g 도달은 약 14:24입니다. 예시는 0.70g, 14:25였습니다(그림 1).", "en": "", "zh": "案例 5 的振动四个点（0.15→0.40g）用直线连接，14:28 约为 0.82g，达到 0.50g 约在 14:24。示例给的是 0.70g、14:25（图 1）。"}, "page": "w02-practice", "anchor": "#summary", "level": 3, "status": "known", "confidence": "high", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "사실 사례 5의 진동 네 점(0.15→0.40g)을 직선으로 이으면 14:28은 약 0.82g, 0.50g 도달은 약 14:24입니다. 예시는 0.70g, 14:25였습니다(그림 1).", "zh": "事实 案例 5 的振动四个点（0.15→0.40g）用直线连接，14:28 约为 0.82g，达到 0.50g 约在 14:24。示例给的是 0.70g、14:25（图 1）。"}, "source": [{"ref": "ahn2026smw02r", "loc": "Summary"}]}, {"id": "lab:claim/sm-w02-ev3", "type": "Claim", "label": {"ko": "매끄러운 문장보다 숫자가 먼저 틀립니다. 검수는 숫자가 든 줄부터 하는 것이 효율적입니다.", "en": "", "zh": "比起通顺的句子，数字往往先出错。核对时先看含数字的句子最有效率。"}, "page": "w02-practice", "anchor": "#summary", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "match": [], "domain": ["biz", "ai"], "definition": {"ko": "해석 매끄러운 문장보다 숫자가 먼저 틀립니다. 검수는 숫자가 든 줄부터 하는 것이 효율적입니다.", "zh": "解释 比起通顺的句子，数字往往先出错。核对时先看含数字的句子最有效率。"}, "source": [{"ref": "ahn2026smw02r", "loc": "Summary"}]}], "edges": [{"s": "lab:claim/sm-w02-finding", "p": "lab:assertedIn", "o": "lab:work/ahn2026smw02r", "anchor": "#summary", "confidence": "high"}, {"s": "lab:method/sm-w02", "p": "lab:evaluatedOn", "o": "lab:dataset/sm-w02", "anchor": "#sec-r2-3", "confidence": "high"}, {"s": "lab:method/sm-w02", "p": "lab:supports", "o": "lab:claim/sm-w02-finding", "anchor": "#sec-r2-4", "confidence": "high"}, {"s": "lab:claim/sm-w02-finding", "p": "lab:hasLimitation", "o": "lab:limit/sm-w02", "anchor": "#sec-r2-6", "confidence": "high"}, {"s": "lab:claim/sm-w02-finding", "p": "lab:raises", "o": "lab:question/sm-w02", "anchor": "#sec-r2-5", "confidence": "high"}, {"s": "lab:claim/sm-w02-alt", "p": "lab:contrastsWith", "o": "lab:claim/sm-w02-finding", "anchor": "#sec-r2-5", "confidence": "medium"}, {"s": "lab:method/sm-w02", "p": "lab:broader", "o": "lab:topic/smart-manufacturing-w02", "anchor": "#sec-r2-3", "confidence": "high"}, {"s": "lab:claim/sm-w02-ev1", "p": "lab:supports", "o": "lab:claim/sm-w02-finding", "anchor": "#summary", "confidence": "high"}, {"s": "lab:claim/sm-w02-ev2", "p": "lab:supports", "o": "lab:claim/sm-w02-finding", "anchor": "#summary", "confidence": "high"}, {"s": "lab:claim/sm-w02-ev3", "p": "lab:supports", "o": "lab:claim/sm-w02-finding", "anchor": "#summary", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context": {"@vocab": "urn:lab:", "lab": "urn:lab:", "skos": "http://www.w3.org/2004/02/skos/core#", "schema": "https://schema.org/", "dct": "http://purl.org/dc/terms/", "prov": "http://www.w3.org/ns/prov#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#"}, "@graph": [{"@id": "urn:lab:page/w02-R", "@type": ["schema:LearningResource", "schema:WebPage"], "schema:name": "같은 프롬프트, 다른 답 — 숫자가 든 답부터 검산하라", "schema:inLanguage": ["ko"], "schema:dateCreated": "2026-11-13", "schema:version": "1.0", "dct:isPartOf": "스마트 제조 연구실", "schema:about": [{"@id": "lab:claim/sm-w02-finding"}], "schema:educationalLevel": "입문", "schema:learningResourceType": "finding report", "dct:source": [{"@id": "lab:work/ahn2026smw02r"}]}, {"@id": "lab:work/ahn2026smw02r", "@type": ["lab:Work", "schema:ScholarlyArticle"], "skos:prefLabel": [{"@value": "안상선 (2026) 스마트 제조 w02 실습 계산", "@language": "ko"}, {"@value": "", "@language": "en"}], "lab:level": 2, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#refs"}, {"@id": "lab:claim/sm-w02-finding", "@type": ["lab:Claim", "schema:Claim"], "skos:prefLabel": [{"@value": "교안 기대 출력 예시 중 숫자가 든 두 답(불량 조합 87%, 진동 0.70g·14:25)을 검산하니, 두 곳 모두 계산과 표기가 어긋났습니다.", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "교안 기대 출력 예시 중 숫자가 든 두 답(불량 조합 87%, 진동 0.70g·14:25)을 검산하니, 두 곳 모두 계산과 표기가 어긋났습니다.", "@language": "ko"}], "lab:level": 4, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#summary", "lab:assertedIn": [{"@id": "lab:work/ahn2026smw02r"}], "prov:wasDerivedFrom": [{"@id": "lab:work/ahn2026smw02r"}], "lab:hasLimitation": [{"@id": "lab:limit/sm-w02"}], "lab:raises": [{"@id": "lab:question/sm-w02"}]}, {"@id": "lab:dataset/sm-w02", "@type": ["lab:Dataset", "schema:Dataset"], "skos:prefLabel": [{"@value": "수업 데이터 (가상)", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "이 리포트가 계산에 쓴 수업용 데이터", "@language": "ko"}], "lab:level": 2, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#sec-r2-3"}, {"@id": "lab:method/sm-w02", "@type": ["lab:Method", "skos:Concept"], "skos:prefLabel": [{"@value": "방법 — 방법 — 여섯 프롬프트와 두 가지 검산", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "방법 — 여섯 프롬프트와 두 가지 검산", "@language": "ko"}], "lab:level": 2, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#sec-r2-3", "lab:evaluatedOn": [{"@id": "lab:dataset/sm-w02"}], "lab:supports": [{"@id": "lab:claim/sm-w02-finding"}], "lab:broader": [{"@id": "lab:topic/smart-manufacturing-w02"}], "skos:broader": [{"@id": "lab:topic/smart-manufacturing-w02"}]}, {"@id": "lab:limit/sm-w02", "@type": ["lab:Limitation", "skos:Concept"], "skos:prefLabel": [{"@value": "의의와 한계", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "가상 데이터·작은 표본 등 리포트가 밝힌 한계", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#sec-r2-6"}, {"@id": "lab:question/sm-w02", "@type": ["lab:Question", "schema:Question"], "skos:prefLabel": [{"@value": "추측·후속 과제", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "반론과 다른 설명 장의 추측", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#sec-r2-5"}, {"@id": "lab:claim/sm-w02-alt", "@type": ["lab:Claim", "schema:Claim"], "skos:prefLabel": [{"@value": "반론과 다른 설명", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "같은 결과를 달리 설명하는 길", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "medium", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#sec-r2-5", "lab:contrastsWith": [{"@id": "lab:claim/sm-w02-finding"}]}, {"@id": "lab:claim/sm-w02-ev1", "@type": ["lab:Claim", "schema:Claim"], "skos:prefLabel": [{"@value": "사례 4의 \"38건/44건 = 87%\"는 실제로 86.4%입니다(표 1).", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "사실 사례 4의 \"38건/44건 = 87%\"는 실제로 86.4%입니다(표 1).", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#summary", "lab:supports": [{"@id": "lab:claim/sm-w02-finding"}]}, {"@id": "lab:claim/sm-w02-ev2", "@type": ["lab:Claim", "schema:Claim"], "skos:prefLabel": [{"@value": "사례 5의 진동 네 점(0.15→0.40g)을 직선으로 이으면 14:28은 약 0.82g, 0.50g 도달은 약 14:24입니다. 예시는 0.70g, 14:25였습니다(그림 1).", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "사실 사례 5의 진동 네 점(0.15→0.40g)을 직선으로 이으면 14:28은 약 0.82g, 0.50g 도달은 약 14:24입니다. 예시는 0.70g, 14:25였습니다(그림 1).", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "high", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#summary", "lab:supports": [{"@id": "lab:claim/sm-w02-finding"}]}, {"@id": "lab:claim/sm-w02-ev3", "@type": ["lab:Claim", "schema:Claim"], "skos:prefLabel": [{"@value": "매끄러운 문장보다 숫자가 먼저 틀립니다. 검수는 숫자가 든 줄부터 하는 것이 효율적입니다.", "@language": "ko"}, {"@value": "", "@language": "en"}], "skos:definition": [{"@value": "해석 매끄러운 문장보다 숫자가 먼저 틀립니다. 검수는 숫자가 든 줄부터 하는 것이 효율적입니다.", "@language": "ko"}], "lab:level": 3, "lab:status": "known", "lab:confidence": "medium", "lab:coverage": "explained", "lab:page": "w02-practice", "lab:anchor": "#summary", "lab:supports": [{"@id": "lab:claim/sm-w02-finding"}]}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ahn2026smw02r","type":"dataset","title":"스마트 제조 w02 실습 리포트 계산 (analysis/)","author":[{"family":"안","given":"상선"}],"issued":{"date-parts":[[2026]]},"lab":{"work":"lab:work/ahn2026smw02r","role":"primary","supports":[],"locs":[],"verified":{"title":true,"author":true,"year":true,"container":false,"pages":false,"doi":false},"checkedBy":"저자 강의 자료","checkedSource":"author"}}]</script>
+<script type="application/json" id="page-meta">{"title": "同一提示词，不同答案——先核对含数字的答案", "number": "w02-R", "series": "智能制造实验室", "about": ["lab:claim/sm-w02-finding"], "basedOn": ["ahn2026smw02r"], "educationalLevel": "입문", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "date": "2026-11-13", "version": "1.0", "language": ["zh"], "license": "", "url": "https://adminmrobo.github.io/smart_product/weeks/w02/practice.html", "registry": "KG_00_registry 0.2", "learningResourceType": "finding report", "seeAlso": "", "suggestedCitation": "安尚善 (2026)。同一提示词，不同答案——先核对含数字的答案。智能制造研究室 w02-R，v1.0。", "title_ko": "같은 프롬프트, 다른 답 — 숫자가 든 답부터 검산하라", "series_ko": "스마트 제조 연구실", "suggestedCitation_ko": "안상선 (2026). 같은 프롬프트, 다른 답 — 숫자가 든 답부터 검산하라. 스마트 제조 연구실 w02-R, v1.0.", "translationOf": "practice.html"}</script>
+<!-- /lab-kg:body -->
+<footer><div class="wrap"><div class="navpn"><a href="index.html">← 返回第 2 周正文</a><a href="../w03/index.html">第 3 周生产实绩趋势分析 →</a></div><h3 style="margin-top:0">出处与标注</h3><table><tr><td>原始资料</td><td>智能制造第 2 周教材 §1.8 制造业实习案例</td></tr><tr><td>计算</td><td>作者计算</td></tr></table><p>示例值·说明用模型：教材的预期输出是示例，本报告的比较是对这些示例之间一致性的检查。</p><p>文：安上善（<a href="https://www.ahnboat.xyz">www.ahnboat.xyz</a>）· M-Robo 公司 CEO<br>角色名、设定与插图 © 安上善（<a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>）。未经许可不得使用。3D 画面使用 three.js（MIT）。</p><p><a href="../../index.html">智能制造实验室首页</a></p></div></footer>
+<script>window.GL={};</script>
+<script>var W=window.W=window.W||{};
+
+W['r2-vib']=function(s){var v=[.15,.22,.31,.40],sl=.083,ic=.146;var L=[],A=[],B=[],C=[];for(var m=20;m<=30;m++){L.push('14:'+m);A.push(m<=23?v[m-20]:null);B.push(ic+sl*(m-20));C.push(m==28?.70:null);}Chart.line(s,{labels:L,series:[{name:'实测',color:'#5ee39c',values:A,dots:true},{name:'直线延长',color:'#f1b646',values:B,dash:'5 4'},{name:'示例答案（14:28）',color:'#f0604d',values:C,dots:true}],ref:.5,min:0,max:1.0,h:240});};
+
+</script>
+<script src="../../assets/lab.zh.js"></script><!-- lab-kg:script -->
+<script src="../../assets/kgx.zh.js"></script>
+<!-- /lab-kg:script -->
+</body></html>
