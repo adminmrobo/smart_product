@@ -1,0 +1,385 @@
+{
+ "version": "1.0",
+ "page": "w10-practice",
+ "nodes": [
+  {
+   "id": "lab:work/ahn2026smw10r",
+   "type": "Work",
+   "label": {
+    "ko": "안상선 (2026) 스마트 제조 w10 실습 계산",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#refs",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/sm-w10-finding",
+   "type": "Claim",
+   "label": {
+    "ko": "수명 여유 1.5를 먼저 걸러 내면 발주 승자는 C(강화·정상 + 육상, 5,800만 원)이고, 차순위 I와 700만 원 차이로 운임 +30%·납기 18일·벌금 1%에도 바뀌지 않는다. 슬라이드의 승자 B(5,200",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#summary",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "수명 여유 1.5를 먼저 걸러 내면 발주 승자는 C(강화·정상 + 육상, 5,800만 원)이고, 차순위 I와 700만 원 차이로 운임 +30%·납기 18일·벌금 1%에도 바뀌지 않는다. 슬라이드의 승자 B(5,200만 원)는 수명 여유 1.4로 품질 제약을 어긴다."
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw10r",
+     "loc": "Summary"
+    }
+   ]
+  },
+  {
+   "id": "lab:dataset/sm-w10",
+   "type": "Dataset",
+   "label": {
+    "ko": "수업 데이터 (가상)",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#sec-r10-3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "이 리포트가 계산에 쓴 수업용 데이터"
+   }
+  },
+  {
+   "id": "lab:method/sm-w10",
+   "type": "Method",
+   "label": {
+    "ko": "방법 — 방법",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#sec-r10-3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "방법"
+   }
+  },
+  {
+   "id": "lab:limit/sm-w10",
+   "type": "Limitation",
+   "label": {
+    "ko": "의의와 한계",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#sec-r10-6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "가상 데이터·작은 표본 등 리포트가 밝힌 한계"
+   }
+  },
+  {
+   "id": "lab:question/sm-w10",
+   "type": "Question",
+   "label": {
+    "ko": "추측·후속 과제",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#sec-r10-5",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "반론과 다른 설명 장의 추측"
+   }
+  },
+  {
+   "id": "lab:claim/sm-w10-alt",
+   "type": "Claim",
+   "label": {
+    "ko": "반론과 다른 설명",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#sec-r10-5",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "같은 결과를 달리 설명하는 길"
+   }
+  },
+  {
+   "id": "lab:claim/sm-w10-ev1",
+   "type": "Claim",
+   "label": {
+    "ko": "분류 정답률 0.833(시험 30) · 불량 8개 중 7개 검출, 양품으로 나간 불량 0개 · 양품 4개가 판정불가로",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#summary",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "사실 분류 정답률 0.833(시험 30) · 불량 8개 중 7개 검출, 양품으로 나간 불량 0개 · 양품 4개가 판정불가로"
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw10r",
+     "loc": "Summary"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/sm-w10-ev2",
+   "type": "Claim",
+   "label": {
+    "ko": "수명 회귀 R² 0.862, MAE 5.9천 회전 · 마모–수명 상관 −0.92 · SHAP 마모 22.2(나머지 ≤ 0.8)",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#summary",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "사실 수명 회귀 R² 0.862, MAE 5.9천 회전 · 마모–수명 상관 −0.92 · SHAP 마모 22.2(나머지 ≤ 0.8)"
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw10r",
+     "loc": "Summary"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/sm-w10-ev3",
+   "type": "Claim",
+   "label": {
+    "ko": "품질 탈락 A·B·F·G(모두 표준 1.4) · 통과 6개 중 C 5,800 · I 6,500 · D 7,300 · H 7,500 · J 7,900 · E 8,950",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#summary",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "사실 품질 탈락 A·B·F·G(모두 표준 1.4) · 통과 6개 중 C 5,800 · I 6,500 · D 7,300 · H 7,500 · J 7,900 · E 8,950"
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw10r",
+     "loc": "Summary"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/sm-w10-ev4",
+   "type": "Claim",
+   "label": {
+    "ko": "데이터 안내서의 「HT-B 배치 편향」은 이 파일에서 보이지 않는다(배치 몫 ≈ 0, HT-B 마모 0.494 &lt; HT-A 0.511)",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#summary",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "해석 데이터 안내서의 「HT-B 배치 편향」은 이 파일에서 보이지 않는다(배치 몫 ≈ 0, HT-B 마모 0.494 &lt; HT-A 0.511)"
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw10r",
+     "loc": "Summary"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/sm-w10-ev5",
+   "type": "Claim",
+   "label": {
+    "ko": "정답(수명)을 분류 입력에 넣으면 정확도가 0.833 → 0.967로 부풀려진다 — 정보 누설",
+    "en": ""
+   },
+   "page": "w10-practice",
+   "anchor": "#summary",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "사실 정답(수명)을 분류 입력에 넣으면 정확도가 0.833 → 0.967로 부풀려진다 — 정보 누설"
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw10r",
+     "loc": "Summary"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:claim/sm-w10-finding",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ahn2026smw10r",
+   "anchor": "#summary",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/sm-w10",
+   "p": "lab:evaluatedOn",
+   "o": "lab:dataset/sm-w10",
+   "anchor": "#sec-r10-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/sm-w10",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w10-finding",
+   "anchor": "#sec-r10-4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w10-finding",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w10",
+   "anchor": "#sec-r10-6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w10-finding",
+   "p": "lab:raises",
+   "o": "lab:question/sm-w10",
+   "anchor": "#sec-r10-5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w10-alt",
+   "p": "lab:contrastsWith",
+   "o": "lab:claim/sm-w10-finding",
+   "anchor": "#sec-r10-5",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/sm-w10",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w10",
+   "anchor": "#sec-r10-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w10-ev1",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w10-finding",
+   "anchor": "#summary",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w10-ev2",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w10-finding",
+   "anchor": "#summary",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w10-ev3",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w10-finding",
+   "anchor": "#summary",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w10-ev4",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w10-finding",
+   "anchor": "#summary",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:claim/sm-w10-ev5",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w10-finding",
+   "anchor": "#summary",
+   "confidence": "high"
+  }
+ ]
+}

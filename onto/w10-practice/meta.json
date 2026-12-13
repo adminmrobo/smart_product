@@ -1,0 +1,35 @@
+{
+ "title": "승자는 B가 아니라 C였다 — 기어 100개의 판정·수명에서 발주 한 건의 총비용까지",
+ "number": "w10-R",
+ "series": "스마트 제조 연구실",
+ "about": [
+  "lab:claim/sm-w10-finding"
+ ],
+ "basedOn": [
+  "ahn2026smw10r"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-13",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/smart_product/weeks/w10/practice.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "finding report",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 승자는 B가 아니라 C였다 — 기어 100개의 판정·수명에서 발주 한 건의 총비용까지. 스마트 제조 연구실 w10-R, v1.0."
+}

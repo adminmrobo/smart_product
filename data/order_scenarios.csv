@@ -1,0 +1,11 @@
+combo,grade,speed,shipping,make_days,ship_days,mfg_cost,rework_ev,freight,life_margin,mfg_total
+A,standard,normal,sea,12,14,4300,300,300,1.4,4600
+B,standard,night,land,9,7,4300,300,600,1.4,4600
+C,hardened,normal,land,12,7,4900,300,600,2.6,5200
+D,hardened,night,air,9,2,5500,300,1500,2.6,5800
+E,premium,rush,air,6,2,7150,300,1500,4.1,7450
+F,standard,normal,land,12,7,4300,300,600,1.4,4600
+G,standard,rush,air,6,2,5300,300,1500,1.4,5600
+H,hardened,normal,sea,12,14,4900,300,300,2.6,5200
+I,premium,normal,land,12,7,5600,300,600,4.1,5900
+J,premium,night,air,9,2,6100,300,1500,4.1,6400

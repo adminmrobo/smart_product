@@ -1,0 +1,385 @@
+{
+ "version": "1.0",
+ "page": "w09-practice",
+ "nodes": [
+  {
+   "id": "lab:work/ahn2026smw09r",
+   "type": "Work",
+   "label": {
+    "ko": "안상선 (2026) 스마트 제조 w09 실습 계산",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#refs",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:claim/sm-w09-finding",
+   "type": "Claim",
+   "label": {
+    "ko": "목표 42.5 MPa + 마진 2.9를 지키는 가장 싼 배합은 슬래그 25,000원일 때 1톤 54,791원(기준 배합보다 3,609원 싸다)이고, 강도 1 MPa의 값은 평균 1,436원/t이다. 다만 답은 슬래그",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#summary",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "목표 42.5 MPa + 마진 2.9를 지키는 가장 싼 배합은 슬래그 25,000원일 때 1톤 54,791원(기준 배합보다 3,609원 싸다)이고, 강도 1 MPa의 값은 평균 1,436원/t이다. 다만 답은 슬래그 단가에 따라 크게 바뀌고, 강도 모델 자체는 단순한 선형회귀가 더 잘 맞혔다."
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw09r",
+     "loc": "Summary"
+    }
+   ]
+  },
+  {
+   "id": "lab:dataset/sm-w09",
+   "type": "Dataset",
+   "label": {
+    "ko": "수업 데이터 (가상)",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#sec-r9-3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "이 리포트가 계산에 쓴 수업용 데이터"
+   }
+  },
+  {
+   "id": "lab:method/sm-w09",
+   "type": "Method",
+   "label": {
+    "ko": "방법 — 방법 — 지침서 그대로, 한 줄도 바꾸지 않고",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#sec-r9-3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "방법 — 지침서 그대로, 한 줄도 바꾸지 않고"
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09",
+   "type": "Limitation",
+   "label": {
+    "ko": "의의와 한계",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#sec-r9-6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "가상 데이터·작은 표본 등 리포트가 밝힌 한계"
+   }
+  },
+  {
+   "id": "lab:question/sm-w09",
+   "type": "Question",
+   "label": {
+    "ko": "추측·후속 과제",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#sec-r9-5",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "반론과 다른 설명 장의 추측"
+   }
+  },
+  {
+   "id": "lab:claim/sm-w09-alt",
+   "type": "Claim",
+   "label": {
+    "ko": "반론과 다른 설명",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#sec-r9-5",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "같은 결과를 달리 설명하는 길"
+   }
+  },
+  {
+   "id": "lab:claim/sm-w09-ev1",
+   "type": "Claim",
+   "label": {
+    "ko": "XGBoost 시험 R² 0.701, RMSE 1.80 MPa · 파생 변수 모델 0.713, 1.76 MPa → 마진 1.65 × 1.76 = 2.9 MPa",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#summary",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "사실 XGBoost 시험 R² 0.701, RMSE 1.80 MPa · 파생 변수 모델 0.713, 1.76 MPa → 마진 1.65 × 1.76 = 2.9 MPa"
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw09r",
+     "loc": "Summary"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/sm-w09-ev2",
+   "type": "Claim",
+   "label": {
+    "ko": "슬래그 25,000 · 45,000 · 60,000원에서 최적 슬래그 24.5% · 17.3% · 0%, 원가 54,791 · 59,699 · 60,831원/t",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#summary",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "사실 슬래그 25,000 · 45,000 · 60,000원에서 최적 슬래그 24.5% · 17.3% · 0%, 원가 54,791 · 59,699 · 60,831원/t"
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw09r",
+     "loc": "Summary"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/sm-w09-ev3",
+   "type": "Claim",
+   "label": {
+    "ko": "목표 43 → 49 MPa에서 최소 원가 53,616 → 62,234원/t, 46 → 47 구간이 3,134원으로 가장 가파르다",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#summary",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "사실 목표 43 → 49 MPa에서 최소 원가 53,616 → 62,234원/t, 46 → 47 구간이 3,134원으로 가장 가파르다"
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw09r",
+     "loc": "Summary"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/sm-w09-ev4",
+   "type": "Claim",
+   "label": {
+    "ko": "데이터는 「가마 온도를 내리면 강도가 오른다」고 말하지만(상관 −0.25), 원료 품질이라는 측정되지 않은 원인 때문이다",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#summary",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "해석 데이터는 「가마 온도를 내리면 강도가 오른다」고 말하지만(상관 −0.25), 원료 품질이라는 측정되지 않은 원인 때문이다"
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw09r",
+     "loc": "Summary"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/sm-w09-ev5",
+   "type": "Claim",
+   "label": {
+    "ko": "같은 80/20 나누기에서 16변수 선형회귀 시험 R² 0.737 &gt; XGBoost 0.701 &gt; 랜덤 포레스트 0.626(학습 0.949)",
+    "en": ""
+   },
+   "page": "w09-practice",
+   "anchor": "#summary",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "사실 같은 80/20 나누기에서 16변수 선형회귀 시험 R² 0.737 &gt; XGBoost 0.701 &gt; 랜덤 포레스트 0.626(학습 0.949)"
+   },
+   "source": [
+    {
+     "ref": "ahn2026smw09r",
+     "loc": "Summary"
+    }
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:claim/sm-w09-finding",
+   "p": "lab:assertedIn",
+   "o": "lab:work/ahn2026smw09r",
+   "anchor": "#summary",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/sm-w09",
+   "p": "lab:evaluatedOn",
+   "o": "lab:dataset/sm-w09",
+   "anchor": "#sec-r9-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/sm-w09",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w09-finding",
+   "anchor": "#sec-r9-4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w09-finding",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09",
+   "anchor": "#sec-r9-6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w09-finding",
+   "p": "lab:raises",
+   "o": "lab:question/sm-w09",
+   "anchor": "#sec-r9-5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w09-alt",
+   "p": "lab:contrastsWith",
+   "o": "lab:claim/sm-w09-finding",
+   "anchor": "#sec-r9-5",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/sm-w09",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-r9-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w09-ev1",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w09-finding",
+   "anchor": "#summary",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w09-ev2",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w09-finding",
+   "anchor": "#summary",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w09-ev3",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w09-finding",
+   "anchor": "#summary",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/sm-w09-ev4",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w09-finding",
+   "anchor": "#summary",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:claim/sm-w09-ev5",
+   "p": "lab:supports",
+   "o": "lab:claim/sm-w09-finding",
+   "anchor": "#summary",
+   "confidence": "high"
+  }
+ ]
+}

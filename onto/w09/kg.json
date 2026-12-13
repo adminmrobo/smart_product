@@ -1,0 +1,1270 @@
+{
+ "version": "1.0",
+ "page": "w09",
+ "nodes": [
+  {
+   "id": "lab:work/ahn2026smw09",
+   "type": "Work",
+   "label": {
+    "ko": "안상선 (2026) 스마트 제조 09 강의 자료",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#kgx",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-01",
+   "type": "Concept",
+   "label": {
+    "ko": "모델은 49.3 MPa라고 말했다 — 그런데 왜?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "우리는 이미 강도를 맞힐 수 있습니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-01",
+   "type": "Limitation",
+   "label": {
+    "ko": "데이터는 make_data.py(시드 2)로 만든 교육용 가상값입니다. 원료 품질 q는 일부러 CSV에 넣지 않았습니다 — 9.9에서 그 이유가",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-1",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "데이터는 make_data.py(시드 2)로 만든 교육용 가상값입니다. 원료 품질 q는 일부러 CSV에 넣지 않았습니다 — 9.9에서 그 이유가 나옵니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-01-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "설명 없는 예측의 세 가지 비용이 아닌 것은?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-02",
+   "type": "Concept",
+   "label": {
+    "ko": "기준선 먼저 — 분말도 하나로 직선을 그으면",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "AI 모델을 믿기 전에, 통계학이 말하는 「단순한 기준선」부터 확인합니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-02",
+   "type": "Limitation",
+   "label": {
+    "ko": "산점도는 2,000행 중 무작위 300행만 그렸습니다. 회귀선은 2,000행 전체로 맞춘 식입니다.",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-2",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "산점도는 2,000행 중 무작위 300행만 그렸습니다. 회귀선은 2,000행 전체로 맞춘 식입니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-02-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "R² 0.119는 무슨 뜻인가?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-03",
+   "type": "Concept",
+   "label": {
+    "ko": "변수를 넷으로 — 계수는 「다른 것을 고정했을 때」",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "분말도에 슬래그·유리석회(free CaO)·가마 온도를 더하면 R²가 0.12에서 0.45로 뜁니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-03",
+   "type": "Limitation",
+   "label": {
+    "ko": "네 변수 모델 R² 0.450, 산화물 여섯 변수 모델 R² 0.530은 학습한 2,000행 안에서 잰 값입니다.",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-3",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "네 변수 모델 R² 0.450, 산화물 여섯 변수 모델 R² 0.530은 학습한 2,000행 안에서 잰 값입니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-03-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "kiln_temp가 p &lt; 0.001로 유의한데 계수가 음수다. 먼저 의심할 것은?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-04",
+   "type": "Concept",
+   "label": {
+    "ko": "중요도에도 종류가 있다 — Gain · 뒤섞기 · SHAP",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "AI 모델이 「어떤 변수를 많이 봤나」를 재는 방법은 여럿이고, 무엇을 재느냐에 따라 순위가 달라집니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-04-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "「이 배치는 왜 낮게 예측됐나」를 배치 하나씩 답하는 방법은?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-05",
+   "type": "Concept",
+   "label": {
+    "ko": "기준값 + 몫의 합 = 예측 — 워터폴로 한 배치 쪼개기",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "워터폴 플롯은 기준값에서 출발해 변수별 몫을 폭포처럼 더하고 빼며 예측값에 닿는 그림입니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-05",
+   "type": "Limitation",
+   "label": {
+    "ko": "몫이 작은 변수 10개는 「나머지」로 묶었습니다. 강의 슬라이드의 배치 #1027(48.1 MPa)은 예시 그림이고, 여기는 실제 계산한 배치입",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-5",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "몫이 작은 변수 10개는 「나머지」로 묶었습니다. 강의 슬라이드의 배치 #1027(48.1 MPa)은 예시 그림이고, 여기는 실제 계산한 배치입니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-05-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "기준값 45.97, 몫의 합 −2.17이면 예측은?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-06",
+   "type": "Concept",
+   "label": {
+    "ko": "400배치를 한 장에 — 비스웜과 의존도",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "비스웜은 점 하나가 배치 하나에서 그 변수가 가져간 몫입니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-06",
+   "type": "Limitation",
+   "label": {
+    "ko": "비스웜은 변수마다 시험 배치 140개를 무작위로 골라 그렸습니다. 색 = 값의 순위(빨강 높음, 파랑 낮음).",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "비스웜은 변수마다 시험 배치 140개를 무작위로 골라 그렸습니다. 색 = 값의 순위(빨강 높음, 파랑 낮음)."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-06-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "분말도 4,100 → 4,200으로 더 갈면?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-07",
+   "type": "Concept",
+   "label": {
+    "ko": "같은 C3S, 다른 효과 — 상호작용",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-7",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "한 변수의 효과가 다른 변수 값에 따라 커지거나 작아지는 현상을 상호작용이라고 합니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-07-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "상호작용이 있을 때 최적 배합을 찾는 바른 방법은?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-7",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-08",
+   "type": "Concept",
+   "label": {
+    "ko": "원료 분석값을 현장 지표로 — 파생 변수",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-8",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "SHAP 결과가 「CaO가 중요」라면 현장은 무엇을 바꿔야 할지 모호합니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-08",
+   "type": "Limitation",
+   "label": {
+    "ko": "SM·AM의 관리 범위는 일반 참고값이며 공장별 기준을 따릅니다. 이 데이터의 LSF 일부(최대 1.02)는 일반 관리 범위를 벗어납니다.",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-8",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "SM·AM의 관리 범위는 일반 참고값이며 공장별 기준을 따릅니다. 이 데이터의 LSF 일부(최대 1.02)는 일반 관리 범위를 벗어납니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-08-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "파생 변수를 넣었더니 R²가 거의 같다. 그래도 쓰는 이유는?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-8",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-09",
+   "type": "Concept",
+   "label": {
+    "ko": "「SHAP은 모델을 설명할 뿐, 공정을 설명하지 않는다」",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-9",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "상관된 짝 — 분말도와 분쇄 전력(mill_kwh)의 상관은 0.72입니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-09",
+   "type": "Limitation",
+   "label": {
+    "ko": "원료 품질 q는 make_data.py 안에만 있고 CSV에는 없습니다. 실제 공장에서도 「측정하지 않은 원인」은 늘 있습니다.",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-9",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "원료 품질 q는 make_data.py 안에만 있고 CSV에는 없습니다. 실제 공장에서도 「측정하지 않은 원인」은 늘 있습니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-09-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "분쇄 전력이 SHAP 상위에 양(+)으로 나왔다. 처방은?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-9",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-10",
+   "type": "Concept",
+   "label": {
+    "ko": "확인 카드 A — 바꿔도 되는 변수만 2부로",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-10",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "SHAP 상위 변수마다"
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-10",
+   "type": "Limitation",
+   "label": {
+    "ko": "판정은 강의 예시입니다. Colab 종합 지침서판은 C3S·free_CaO를 채택으로 둡니다 — 공장마다, 손잡이가 무엇이냐에 따라 달라질 수 ",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-10",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "판정은 강의 예시입니다. Colab 종합 지침서판은 C3S·free_CaO를 채택으로 둡니다 — 공장마다, 손잡이가 무엇이냐에 따라 달라질 수 있습니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-10-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "kiln_temp를 「보류」로 둔 가장 큰 이유는?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-10",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-11",
+   "type": "Concept",
+   "label": {
+    "ko": "시멘트 1톤의 원가를 식으로 — 기준 배합 58,400원",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-11",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "최적화 문제는 세 줄로 정의됩니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-11",
+   "type": "Limitation",
+   "label": {
+    "ko": "강도는 9.8의 파생 변수 모델로 미리 계산한 값입니다(성분·가마 조건은 최근 300배치 평균으로 고정). 단가와 분쇄 전력식은 가상값입니다.",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-11",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "강도는 9.8의 파생 변수 모델로 미리 계산한 값입니다(성분·가마 조건은 최근 300배치 평균으로 고정). 단가와 분쇄 전력식은 가상값입니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-11-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "클링커 0.70 · 슬래그 0.20 배합의 원가는?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-11",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-12",
+   "type": "Concept",
+   "label": {
+    "ko": "목표 「딱 맞춤」은 절반 실패 — 안전 마진과 외삽",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-12",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "AI 예측은 평균 1.76 MPa쯤 틀립니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-12",
+   "type": "Limitation",
+   "label": {
+    "ko": "정규분포 가정 아래의 근사입니다. 오차가 한쪽으로 치우치면 분위수 회귀처럼 「나쁘게 나와도 이 정도」를 직접 예측하는 방법을 씁니다.",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-12",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "정규분포 가정 아래의 근사입니다. 오차가 한쪽으로 치우치면 분위수 회귀처럼 「나쁘게 나와도 이 정도」를 직접 예측하는 방법을 씁니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-12-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "마진 없이 예측 강도 42.5에 딱 맞춘 배합이 실제로 미달할 확률은?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-12",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-13",
+   "type": "Concept",
+   "label": {
+    "ko": "어떻게 찾나 — 울타리를 친 차분 진화",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-13",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "제약을 다루는 방식도 둘입니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-13-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "트리 모델 예측을 쓰는 최적화에 경사 기반(SLSQP)이 잘 안 맞는 이유는?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-13",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-14",
+   "type": "Concept",
+   "label": {
+    "ko": "같은 AI, 다른 단가, 다른 답 — 시나리오와 파레토 경계",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-14",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "슬래그 단가만 25,000 · 45,000 · 60,000원으로 바꿔 다시 물었습니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-14",
+   "type": "Limitation",
+   "label": {
+    "ko": "세 시나리오 모두 결정변수가 데이터 범위 안입니다(clinker 0.634~0.96, slag 0~0.25, blaine 3,150~4,300)",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-14",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "세 시나리오 모두 결정변수가 데이터 범위 안입니다(clinker 0.634~0.96, slag 0~0.25, blaine 3,150~4,300). 슬래그 25,000원 해는 blaine 4,123으로 상한(4,200) 가까이 있어 시험 배치 확인이 특히 필요합니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-14-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "슬래그 단가가 60,000원이면 AI가 고른 슬래그 비율은?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-14",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w09-15",
+   "type": "Concept",
+   "label": {
+    "ko": "최적해는 가설이다 — 검증과 회귀·AI 다시 보기",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-15",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "AI가 찾은 배합은 「제안」입니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w09-15",
+   "type": "Limitation",
+   "label": {
+    "ko": "학습 R²와 시험 R²의 차이로 과적합을 봅니다. 400배치 한 번 나누기라 0.01~0.02 차이는 나누는 방법에 따라 뒤집힐 수 있습니다.",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#sec-9-15",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "학습 R²와 시험 R²의 차이로 과적합을 봅니다. 400배치 한 번 나누기라 0.01~0.02 차이는 나누는 방법에 따라 뒤집힐 수 있습니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w09-15-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "복잡한 AI 모델을 쓰기 전 가장 먼저 할 일은?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#q-sec-9-15",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:sim/sm-w09-duel",
+   "type": "Simulation",
+   "label": {
+    "ko": "대결 — 목표 42.5 MPa, 어떤 배합으로 만들까?",
+    "en": ""
+   },
+   "page": "w09",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "목표 42.5 MPa, 어떤 배합으로 만들까?"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/sm-w09-01",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-01",
+   "p": "lab:derivedFrom",
+   "o": "lab:work/ahn2026smw09",
+   "anchor": "#sec-9-1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-01",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-01",
+   "anchor": "#sec-9-1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-01-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-01",
+   "anchor": "#q-sec-9-1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-02",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-01",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-02",
+   "anchor": "#sec-9-2",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-02",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-02",
+   "anchor": "#sec-9-2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-02-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-02",
+   "anchor": "#q-sec-9-2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-03",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-02",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-03",
+   "anchor": "#sec-9-3",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-03",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-03",
+   "anchor": "#sec-9-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-03-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-03",
+   "anchor": "#q-sec-9-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-04",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-03",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-04",
+   "anchor": "#sec-9-4",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w09-04-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-04",
+   "anchor": "#q-sec-9-4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-05",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-04",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-05",
+   "anchor": "#sec-9-5",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-05",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-05",
+   "anchor": "#sec-9-5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-05-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-05",
+   "anchor": "#q-sec-9-5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-06",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-05",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-06",
+   "anchor": "#sec-9-6",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-06",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-06",
+   "anchor": "#sec-9-6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-06-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-06",
+   "anchor": "#q-sec-9-6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-07",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-06",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-07",
+   "anchor": "#sec-9-7",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w09-07-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-07",
+   "anchor": "#q-sec-9-7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-08",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-8",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-07",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-08",
+   "anchor": "#sec-9-8",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-08",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-08",
+   "anchor": "#sec-9-8",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-08-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-08",
+   "anchor": "#q-sec-9-8",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-09",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-9",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-08",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-09",
+   "anchor": "#sec-9-9",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-09",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-09",
+   "anchor": "#sec-9-9",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-09-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-09",
+   "anchor": "#q-sec-9-9",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-10",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-09",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-10",
+   "anchor": "#sec-9-10",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-10",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-10",
+   "anchor": "#sec-9-10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-10-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-10",
+   "anchor": "#q-sec-9-10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-11",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-11",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-10",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-11",
+   "anchor": "#sec-9-11",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-11",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-11",
+   "anchor": "#sec-9-11",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-11-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-11",
+   "anchor": "#q-sec-9-11",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-12",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-12",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-11",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-12",
+   "anchor": "#sec-9-12",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-12",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-12",
+   "anchor": "#sec-9-12",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-12-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-12",
+   "anchor": "#q-sec-9-12",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-13",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-13",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-12",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-13",
+   "anchor": "#sec-9-13",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w09-13-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-13",
+   "anchor": "#q-sec-9-13",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-14",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-14",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-13",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-14",
+   "anchor": "#sec-9-14",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-14",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-14",
+   "anchor": "#sec-9-14",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-14-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-14",
+   "anchor": "#q-sec-9-14",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-15",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w09",
+   "anchor": "#sec-9-15",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-14",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w09-15",
+   "anchor": "#sec-9-15",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w09-15",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w09-15",
+   "anchor": "#sec-9-15",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w09-15-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w09-15",
+   "anchor": "#q-sec-9-15",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w09-01",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/sm-w09-duel",
+   "anchor": "#duel",
+   "confidence": "medium"
+  }
+ ]
+}

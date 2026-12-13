@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>중간고사 레포트 — 경기정밀 제조 데이터 정제 · 추세 · 해석 — 스마트 제조 연구실 실습 리포트</title>
+<meta name="description" content="스마트제조 중간고사 레포트 안내 — 가상 기업 경기정밀의 센서 로그(879행)와 월별 실적(36개월)을 생성형 AI 프롬프트로 분석하는 문항 3개, 제공 프롬프트 4종, 채점 기준, 그리고 마감 뒤 공개하는 풀이 예시(실제 계산값).">
+<meta property="og:title" content="중간고사 레포트 — 경기정밀 제조 데이터 정제 · 추세 · 해석 — 스마트 제조 연구실 실습 리포트">
+<meta property="og:description" content="스마트제조 중간고사 레포트 안내 — 가상 기업 경기정밀의 센서 로그(879행)와 월별 실적(36개월)을 생성형 AI 프롬프트로 분석하는 문항 3개, 제공 프롬프트 4종, 채점 기준, 그리고 마감 뒤 공개하는 풀이 예시(실제 계산값).">
+<meta property="og:image" content="https://adminmrobo.github.io/smart_product/img/w08.webp">
+<meta name="author" content="안상선">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/lab.css">
+
+</head>
+<body data-root="../../" class="report">
+<nav class="top" aria-label="이 페이지 목차"><a class="logo" href="../../index.html">스마트 제조 <b>연구실</b></a><div class="links"><a href="#summary">Summary</a><a href="#mid-1">과제 안내</a><a href="#mid-2">데이터</a><a href="#mid-3">배경</a><a href="#mid-4">문항 1</a><a href="#mid-5">문항 2</a><a href="#mid-6">문항 3</a><a href="#mid-7">프롬프트·점검</a><a href="#kgx">색인</a></div></nav><div id="prog"></div>
+<header class="hero"><div class="wrap">
+<span class="eyebrow">8주차 · 중간고사 안내와 풀이 예시 · 경기정밀(가상) 사출 라인</span>
+<h1>중간고사 레포트 — 경기정밀 제조 데이터 정제 · 추세 · 해석</h1>
+<p class="lead">마감(2026.11.08)이 지나 풀이 예시를 함께 공개합니다. 숫자는 두 CSV를 직접 계산한 값입니다. 해석 문장은 예시일 뿐이니, 여러분의 보고서는 여러분의 문장으로 씁니다.</p>
+<div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+<img data-who="doc" data-mood="e07" alt="자료를 펼쳐 설명하는 박사" style="width:140px;height:140px;border-radius:16px;border:2px solid var(--c-doc);background:var(--panel2)">
+<p style="color:var(--muted);font-size:14px;max-width:560px">이 리포트는 박사 혼자 안내합니다. 숫자는 모두 수업용 가상 데이터를 직접 계산한 값이며, 실제 기업·공장 수치가 아닙니다.<br>표시: <span class="fact">사실</span>데이터에서 확인 · <span class="interp">해석</span>박사가 읽는 방식 · <span class="guess">추측</span>아직 검증하지 않은 것</p>
+</div></div></header>
+<main class="wrap"><div class="rlayout"><nav class="rtoc" aria-label="장 목차"><a href="#summary">Summary</a><a href="#mid-1">과제 안내</a><a href="#mid-2">데이터</a><a href="#mid-3">배경</a><a href="#mid-4">문항 1</a><a href="#mid-5">문항 2</a><a href="#mid-6">문항 3</a><a href="#mid-7">프롬프트·점검</a><a href="index.html">← 8주차 본문</a></nav><div>
+<section class="first" id="summary"><h2>Summary</h2><p class="key">경기정밀 데이터는 정제 전과 후가 크게 다르다 — 사출 압력 평균이 정제 전 406.71 bar에서 중복·이상값을 뺀 뒤 165.0 bar로 내려온다(psi로 적힌 값 99개, −999 다섯 개). 생산량은 3년 연속 증가(+6.2%, +5.5%)했고 1·2·8월이 반복적으로 낮으며, 불량률과 신규 인력 비율의 상관 0.73은 여름(7·8월)이라는 공통 배경을 빼면 0.38로 약해진다.</p><ul><li><span class="fact">사실</span> 센서 로그 879행 × 11열 · 결측 mold_temp_c 11 · part_weight_g 8 · 완전 중복 15행</li><li><span class="fact">사실</span> 연간 생산 1,407,200 → 1,494,400 (+6.2%) → 1,576,400 (+5.5%)</li><li><span class="fact">사실</span> 2026년 1~3월 계절 나이브 계획 113,800 · 115,100 · 139,700개</li><li><span class="fact">사실</span> 불량률–신규 인력 비율 상관 0.73 · 불량률–외기 온도 0.55 · 7·8월을 빼면 0.38</li><li><span class="interp">해석</span> 신규 인력 비율은 불량률의 「원인 후보」이지만, 여름 더위·냉각수 온도와 함께 움직여 단정할 수 없다</li></ul><figure class="fig" id="fig-m-1" style="margin:16px 0"><div class="cap">[그림 1] 월별 생산량 2023-01 ~ 2025-12 (단위: 개)</div><div class="cwrap"><svg data-w="m-mon" role="img" aria-label="세 해 모두 1·2월과 8월이 낮은 계절 모양, 해마다 전체 수준이 조금씩 올라간다. 2025년 5월만 104,000으로 튄다"></svg></div><div class="src">출처: gyeonggi_monthly.csv</div></figure></section>
+<section id="mid-1"><h2>과제 안내 — 무엇을, 언제까지, 어디로</h2><div class="fig" id="tab-m-1"><div class="cap"><표 1> 과제 개요</div><div class="tw"><table class="tb"><tr><th>항목</th><th>내용</th></tr><tr><td>교과 · 담당</td><td>스마트제조 · 담당교수 안상선</td></tr><tr><td>평가</td><td>중간고사 레포트 — 개인 과제</td></tr><tr><td>방법</td><td>생성형 AI(ChatGPT · Gemini · Claude · Qwen 중 파일 첨부가 되는 도구)로 분석 + 보고서 작성</td></tr><tr><td>마감</td><td><b>2026.11.08(일)</b></td></tr><tr><td>제출</td><td>학교 사이버캠퍼스(LMS) · 보고서 PDF 1부</td></tr></table></div><div class="src">출처: 스마트제조 중간고사 레포트 과제 안내</div></div><div class="fig" id="tab-m-2"><div class="cap"><표 2> 문항 셋</div><div class="tw"><table class="tb"><tr><th>문항</th><th>데이터</th><th>요구</th><th>분량</th></tr><tr><td>1 · 센서 로그의 품질 점검과 정제</td><td>gyeonggi_line_log.csv</td><td>결측·중복·범위 밖 건수 표 · 한 가지 처리 방법(삭제/대체/유지)과 이유 · 압력 평균 정제 전후 비교</td><td>결과 표 2 · 서술 3문장 이상</td></tr><tr><td>2 · 3년 생산실적의 추세와 계절성</td><td>gyeonggi_monthly.csv</td><td>연간 합계·증감률 표와 추세 판단 · 월별 그래프와 반복적으로 낮은 달 · 2026년 1~3월 계획(작년 같은 달)과 한계</td><td>표 2 · 그래프 1 · 서술 3문장 이상</td></tr><tr><td>3 · 제조 데이터의 성격과 상관관계 해석</td><td>gyeonggi_monthly.csv</td><td>업종 분류와 근거 2 · 관찰/생성 데이터 구분 표 · 불량률–신규 인력 상관계수와 산점도, 원인이라 단정할 수 없는 이유</td><td>표 1 · 그래프 1 · 서술 4문장 이상</td></tr></table></div><div class="src">출처: 과제 안내</div></div><div class="fig" id="tab-m-3"><div class="cap"><표 3> 보고서 구성과 배점 (배점은 예시이며 변경될 수 있음)</div><div class="tw"><table class="tb"><tr><th>구분</th><th>내용</th><th>배점</th></tr><tr><td>표지</td><td>교과명 · 학번 · 이름 · 사용한 생성형 AI 도구</td><td>—</td></tr><tr><td>문항 1</td><td>건수 제시 · 처리 근거 · 정제 전/후 비교</td><td class=n>30</td></tr><tr><td>문항 2</td><td>연간 합계와 추세 · 계절성 해석 · 1분기 계획과 한계</td><td class=n>30</td></tr><tr><td>문항 3</td><td>업종 분류 근거 · 데이터 구분 · 상관과 인과의 구분</td><td class=n>30</td></tr><tr><td>결론</td><td>세 문항의 결과를 3문장 이내로</td><td>—</td></tr><tr><td>부록</td><td>프롬프트 원문과 AI 응답 화면 캡처</td><td class=n>10</td></tr></table></div><div class="src">출처: 과제 안내</div></div><div class="memo"><img data-who="doc" data-mood="e10" alt="" aria-hidden="true"><div><b>박사의 메모</b><p style="margin:4px 0 0">서술 기준 — 「원인이다」가 아니라 「관련이 있다 / 원인 후보이다 / 확인이 필요하다」로 씁니다. 해석 문장은 AI 출력을 그대로 옮기지 않고 본인 문장으로 씁니다.</p></div></div></section>
+<section id="mid-2"><h2>사례와 데이터 — 경기정밀(가상)</h2><p>경기정밀은 자동차용 커넥터 하우징을 사출 성형해 납품하는 2차 협력사입니다(가상). 사출기 3대(IM-01~03), 2교대. 2026년 1분기 생산계획을 세우기 전, 현장 센서 데이터를 정리하고 3년간 생산실적을 확인하려 합니다.</p><p>내려받기: <a href="../../data/gyeonggi_line_log.csv">gyeonggi_line_log.csv</a> (879행 × 11열, 2025-09-01~03, 10분 간격) · <a href="../../data/gyeonggi_monthly.csv">gyeonggi_monthly.csv</a> (36행 × 9열, 2023-01~2025-12)</p><div class="fig" id="tab-m-4"><div class="cap"><표 4> gyeonggi_line_log.csv 컬럼과 정상 범위</div><div class="tw"><table class="tb"><tr><th>컬럼</th><th>설명</th><th>정상 범위</th></tr><tr><td>timestamp · lot_id · machine · mold_code</td><td>측정 시각 · 로트 · 사출기 · 금형</td><td>IM-01/02/03 · M-100/200/300</td></tr><tr><td>barrel_temp_c</td><td>배럴 온도</td><td>210~220 ℃</td></tr><tr><td>mold_temp_c</td><td>금형 온도</td><td>46~50 ℃</td></tr><tr><td>injection_pressure_bar</td><td>사출 압력</td><td>160~170 bar</td></tr><tr><td>cycle_time_sec</td><td>사이클 타임</td><td>27~30 초</td></tr><tr><td>part_weight_g</td><td>제품 중량</td><td>41.0 g 내외</td></tr><tr><td>shift · defect_type</td><td>교대 · 판정</td><td>주간/야간 · 양품/미성형/변형/찍힘/버</td></tr></table></div><div class="src">출처: 과제 안내</div></div><div class="fig" id="tab-m-5"><div class="cap"><표 5> gyeonggi_monthly.csv 컬럼</div><div class="tw"><table class="tb"><tr><th>컬럼</th><th>설명</th><th>단위</th></tr><tr><td>month · operating_days</td><td>연월 · 가동일수</td><td>YYYY-MM · 일</td></tr><tr><td>production_qty · defect_qty · defect_rate_pct</td><td>생산량 · 불량 수량 · 불량률</td><td>개 · 개 · %</td></tr><tr><td>avg_ambient_temp_c · coolant_temp_c</td><td>월 평균 외기 온도 · 냉각수 온도</td><td>℃</td></tr><tr><td>new_worker_ratio_pct · order_qty</td><td>신규·대체 인력 비율 · 수주량</td><td>% · 개</td></tr></table></div><div class="src">출처: 과제 안내</div></div></section>
+<section id="mid-3"><h2>배경 — 「AI로 하는 제조업 데이터 분석」에서 가져올 것</h2><p>문항 3은 「AI로 하는 제조업 데이터 분석」 강의의 세 부분(업종 비교 · 제조 데이터의 특징 · 분석의 4단계)을 씁니다. 핵심만 다시 봅니다.</p><div class="fig" id="tab-m-6"><div class="cap"><표 6> 세 업종 한눈 비교</div><div class="tw"><table class="tb"><tr><th>구분</th><th>제조업</th><th>유통업</th><th>서비스업</th></tr><tr><td>생산물</td><td>유형의 제품(물건)</td><td>타인이 만든 상품</td><td>무형의 행위·경험</td></tr><tr><td>핵심 활동</td><td>가공·조립(변형)</td><td>조달·보관·판매(이동)</td><td>접점·수행(상호작용)</td></tr><tr><td>재고</td><td>가능(생산과 판매 분리)</td><td>가능(빨리 돌려야)</td><td>불가(생산 = 소비)</td></tr><tr><td>품질 기준</td><td>규격·치수(객관)</td><td>유통기한·상태</td><td>만족도(주관 포함)</td></tr><tr><td>주요 비용</td><td>설비·자재(자본 집약)</td><td>재고·매장·물류</td><td>인건비·시간(노동 집약)</td></tr><tr><td>대표 KPI</td><td>수율·불량률·가동률</td><td>재고회전율·객단가</td><td>고객만족·재방문율</td></tr></table></div><div class="src">출처: 「AI로 하는 제조업 데이터 분석」 표 1-1</div></div><p><b>관찰 데이터</b>는 센서가 자동으로 잰 값(온도·압력·전류·진동, 초·분 단위 시계열)이고, <b>생성 데이터</b>는 시스템이나 사람이 기록한 값(생산수량·불량 판정·로트, 로트·교대 단위 집계)입니다. 관찰은 초 단위, 생성은 로트 단위로 쌓여 저장·분석 전략이 달라집니다.</p><div class="fig" id="tab-m-7"><div class="cap"><표 7> 분석의 네 단계 — 위에서 아래로, 건너뛰지 않는다</div><div class="tw"><table class="tb"><tr><th>단계</th><th>질문</th><th>도구</th></tr><tr><td>① 기초통계</td><td>평소 얼마나 되나</td><td>평균 · 표준편차 · 분포</td></tr><tr><td>② 상관관계</td><td>같이 움직이나</td><td>산점도 · 상관계수</td></tr><tr><td>③ 인과관계</td><td>원인이 이것인가</td><td>실험(A/B) · 회귀 · 통제</td></tr><tr><td>④ AI 모델</td><td>앞으로 어떻게</td><td>분류 · 회귀 모델</td></tr></table></div><div class="src">출처: 「AI로 하는 제조업 데이터 분석」 표 3-1</div></div><p>인과라고 부르려면 세 조건 — ① 시간의 선후(원인이 먼저) ② 관련성(통계적으로 같이 움직임) ③ 다른 설명 배제(교란변수 통제). 셋째가 가장 어렵습니다. 아이스크림 판매와 익사 사고가 함께 느는 것은 「여름」이라는 제3의 변수 때문입니다.</p></section>
+<section id="mid-4"><h2>문항 1 풀이 예시 — 센서 로그 정제</h2><div class="prompt" data-raw="첨부한 gyeonggi_line_log.csv 파일을 실제로 읽어서 분석해 줘.
+수치는 추측하지 말고 반드시 파일에서 계산한 값만 써 줘.
+
+[정상 범위]
+mold_temp_c 46~50 / injection_pressure_bar 160~170 / cycle_time_sec 27~30 / part_weight_g 약 41
+
+1) 전체 행 수와 열 수
+2) 열별 빈 값(결측) 개수
+3) 완전히 똑같은 행(중복)의 개수
+4) 정상 범위를 크게 벗어난 값의 개수와 대표 값 (-999, 9999 같은 값 포함)
+5) injection_pressure_bar 평균: 정제 전 / 중복·이상값 제외 후
+6) 이상값이 생긴 이유로 추정되는 것 (단위 혼재, 센서 오류 등)
+
+결과를 표로 정리하고, 각 표 아래에 한 줄 설명을 붙여 줘.">첨부한 gyeonggi_line_log.csv 파일을 실제로 읽어서 분석해 줘.
+수치는 추측하지 말고 반드시 파일에서 계산한 값만 써 줘.
+
+[정상 범위]
+mold_temp_c 46~50 / injection_pressure_bar 160~170 / cycle_time_sec 27~30 / part_weight_g 약 41
+
+1) 전체 행 수와 열 수
+2) 열별 빈 값(결측) 개수
+3) 완전히 똑같은 행(중복)의 개수
+4) 정상 범위를 크게 벗어난 값의 개수와 대표 값 (-999, 9999 같은 값 포함)
+5) injection_pressure_bar 평균: 정제 전 / 중복·이상값 제외 후
+6) 이상값이 생긴 이유로 추정되는 것 (단위 혼재, 센서 오류 등)
+
+결과를 표로 정리하고, 각 표 아래에 한 줄 설명을 붙여 줘.</div><div class="fig" id="tab-m-8"><div class="cap"><표 8> 품질 점검 결과 (879행)</div><div class="tw"><table class="tb"><tr><th>항목</th><th>건수</th><th>내용</th></tr><tr><td>결측</td><td class=n>19</td><td>mold_temp_c 11 · part_weight_g 8</td></tr><tr><td>완전 중복 행</td><td class=n>15</td><td>같은 행이 두 번씩 (30행이 짝)</td></tr><tr><td>범위 밖 — 크게</td><td class=n>254</td><td>압력 104(psi로 적힌 2,307~2,432가 99, −999가 5) · 금형 온도 143(117~120 — °F로 보임) · 사이클 5(9999 둘, 116.9~121.2 셋) · 중량 2(58.0)</td></tr><tr><td>범위 밖 — 조금</td><td class=n>198</td><td>배럴 온도 158(206.4~209.9 — 하한 210 바로 아래) · 사이클 33(26.3~26.9, 30.1~30.8) · 압력 7</td></tr><tr><td>범주 표기</td><td>—</td><td>machine에 소문자 im-01(3)·im-03(1) · defect_type에 「미 성형」(5)과 「미성형」(3)</td></tr></table></div><div class="src">출처: gyeonggi_line_log.csv, 저자 계산</div></div><p><span class="fact">사실</span> 압력 평균은 정제 전 <b>406.71 bar</b>, 중복만 뺐을 때 403.24, 중복과 크게 벗어난 값(−999, psi 값)을 뺀 뒤 <b>165.0 bar</b>(n 879 → 763). 중앙값은 정제 전에도 165.3이었다 — 평균은 극단값 몇 개에 끌려가고 중앙값은 버틴다.</p><figure class="fig" id="fig-m-2" style="margin:16px 0"><div class="cap">[그림 2] 사출 압력 평균 — 정제 단계별 (단위: bar)</div><div class="cwrap"><svg data-w="m-press" role="img" aria-label="정제 전 406.71, 중복 제거 403.24, 이상값 제외 165.0, 참고로 psi를 bar로 환산해 살리면 164.82"></svg></div><div class="src">출처: 저자 계산</div></figure><p><b>처리 방법 예시(한 가지 고르기)</b> — psi로 적힌 압력 99개는 <b>대체</b>가 낫다: 2,400 psi ÷ 14.5 ≈ 165 bar로 정상 범위 한가운데다. 단위만 섞였을 뿐 측정은 살아 있으므로, 지우면 정보를 버린다(환산해 살리면 평균 164.82 bar, n 859). 반대로 −999는 「값 없음」을 뜻하는 센서 오류 코드라 <b>삭제</b>(또는 결측 처리)한다. 금형 온도 117~120도 °F 의심이라 ×(5/9) 환산하면 47~49℃로 정상 범위에 든다 — 단, 단위가 정말 °F였는지 현장 확인이 필요하다.</p><div class="memo"><img data-who="doc" data-mood="e09" alt="" aria-hidden="true"><div><b>박사의 메모</b><p style="margin:4px 0 0">배럴 온도 158개는 「범위 밖」이지만 206~210℃로 하한에 붙어 있습니다. 센서 오류가 아니라 실제로 조금 낮게 운전된 값일 수 있어요. 「크게 벗어난 값」과 「조금 벗어난 값」을 나눠 세면 처리 방법이 달라집니다.</p></div></div></section>
+<section id="mid-5"><h2>문항 2 풀이 예시 — 추세와 계절성</h2><div class="prompt" data-raw="첨부한 gyeonggi_monthly.csv 파일(2023-01 ~ 2025-12, 36개월)을 실제로 읽어서 분석해 줘.
+
+1) 2023 / 2024 / 2025년 production_qty 연간 합계와 전년 대비 증감률(%)
+2) 월별 production_qty 꺾은선 그래프 (제목·축 이름 포함)
+3) 3년 모두 생산량이 낮았던 달과 그 이유로 볼 수 있는 계절·달력 요인
+   (operating_days 열도 함께 참고)
+4) 2025년 1·2·3월 production_qty 값 (2026년 1분기 계획 근거로 사용)
+5) &quot;작년 같은 달 값&quot;으로 계획을 세우는 방법의 한계 1가지
+
+표와 그래프로 보여 주고, 각 결과 아래에 한 줄 설명을 붙여 줘.">첨부한 gyeonggi_monthly.csv 파일(2023-01 ~ 2025-12, 36개월)을 실제로 읽어서 분석해 줘.
+
+1) 2023 / 2024 / 2025년 production_qty 연간 합계와 전년 대비 증감률(%)
+2) 월별 production_qty 꺾은선 그래프 (제목·축 이름 포함)
+3) 3년 모두 생산량이 낮았던 달과 그 이유로 볼 수 있는 계절·달력 요인
+   (operating_days 열도 함께 참고)
+4) 2025년 1·2·3월 production_qty 값 (2026년 1분기 계획 근거로 사용)
+5) &quot;작년 같은 달 값&quot;으로 계획을 세우는 방법의 한계 1가지
+
+표와 그래프로 보여 주고, 각 결과 아래에 한 줄 설명을 붙여 줘.</div><div class="fig" id="tab-m-9"><div class="cap"><표 9> 연간 생산량 합계와 증감률</div><div class="tw"><table class="tb"><tr><th>연도</th><th>생산량(개)</th><th>전년 대비</th></tr><tr><td class=n>2023</td><td class=n>1,407,200</td><td>—</td></tr><tr><td class=n>2024</td><td class=n>1,494,400</td><td class=n>+6.2%</td></tr><tr><td class=n>2025</td><td class=n>1,576,400</td><td class=n>+5.5%</td></tr></table></div><div class="src">출처: gyeonggi_monthly.csv, 저자 계산</div></div><p><span class="fact">사실</span> 두 해 연속 5% 넘게 늘어 추세는 <b>증가</b>다. 증가 폭은 조금 줄었다(+6.2 → +5.5%).</p><p><b>반복적으로 낮은 달</b> — 3년 평균으로 2월(104,933) · 8월(106,867) · 1월(108,233)이 가장 낮다. 해마다 하위 셋: 2023년 8·2·1월, 2024년 2·8·1월, 2025년 5·1·2월. <span class="interp">해석</span> 1·2월은 설 연휴와 짧은 2월로 가동일수가 적고(2월 평균 18.7일), 8월은 여름휴가·더위가 겹친다. 가동일수로 나눠 하루 생산량으로 보면 1월(5,324)·8월(5,343)이 여전히 가장 낮아, 가동일수만으로는 다 설명되지 않는다 — 8월은 하루 생산 자체가 떨어진다.</p><p><b>2026년 1분기 계획(계절 나이브 = 작년 같은 달)</b> — 1월 <b>113,800</b> · 2월 <b>115,100</b> · 3월 <b>139,700</b>개.</p><p><b>한계 한 가지 예시</b> — 작년 같은 달 값은 그 달의 일회성 사건을 그대로 복사한다. 2025년 5월(104,000, 신규 인력 17.8%)처럼 튀는 달이 기준이 되면 이듬해 계획도 같이 틀린다. 또 증가 추세(연 +5~6%)를 반영하지 못하고, 설 연휴가 1월과 2월 중 어디에 걸리는지(해마다 바뀜)도 반영하지 못한다.</p></section>
+<section id="mid-6"><h2>문항 3 풀이 예시 — 데이터의 성격과 상관 · 인과</h2><div class="prompt" data-raw="첨부한 gyeonggi_monthly.csv 파일을 실제로 읽어서 분석해 줘.
+
+1) defect_rate_pct와 new_worker_ratio_pct의 상관계수(소수 둘째 자리)
+2) 두 변수의 산점도 (x축 new_worker_ratio_pct, y축 defect_rate_pct)
+3) 상관계수의 강도(약함/보통/강함)와 방향 해석
+4) 이 관계를 &quot;원인&quot;이라고 단정할 수 없는 이유 2가지
+5) 이 데이터 안에서 함께 움직이는 다른 변수(교란변수 후보) 1가지와 그 이유
+
+&quot;원인이다&quot; 대신 &quot;관련이 있다 / 원인 후보이다&quot;라는 표현을 사용해 줘.">첨부한 gyeonggi_monthly.csv 파일을 실제로 읽어서 분석해 줘.
+
+1) defect_rate_pct와 new_worker_ratio_pct의 상관계수(소수 둘째 자리)
+2) 두 변수의 산점도 (x축 new_worker_ratio_pct, y축 defect_rate_pct)
+3) 상관계수의 강도(약함/보통/강함)와 방향 해석
+4) 이 관계를 &quot;원인&quot;이라고 단정할 수 없는 이유 2가지
+5) 이 데이터 안에서 함께 움직이는 다른 변수(교란변수 후보) 1가지와 그 이유
+
+&quot;원인이다&quot; 대신 &quot;관련이 있다 / 원인 후보이다&quot;라는 표현을 사용해 줘.</div><p><b>업종 분류</b> — 제조업. 근거 ① 원자재(수지)에 변형(사출 성형)을 가해 유형의 제품(커넥터 하우징)을 만든다. 근거 ② 품질을 규격(중량 41.0g 내외, 범위가 정해진 공정 조건)과 불량률로 측정하고, 설비(사출기 3대)·금형에 기댄 자본 집약 구조다.</p><div class="fig" id="tab-m-10"><div class="cap"><표 10> 관찰 데이터와 생성 데이터 (예시 셋 + α)</div><div class="tw"><table class="tb"><tr><th>컬럼</th><th>구분</th><th>이유</th></tr><tr><td>barrel_temp_c</td><td>관찰(센서)</td><td>사출기 센서가 10분마다 자동으로 잰 값</td></tr><tr><td>coolant_temp_c</td><td>관찰(센서)</td><td>냉각수 온도 센서 값을 월 평균한 것</td></tr><tr><td>defect_type</td><td>생성(기록)</td><td>검사자가 판정해 기록 — 표기 흔들림(「미 성형」·「미성형」)이 생성 데이터의 증거</td></tr><tr><td>production_qty</td><td>생성(기록)</td><td>MES·일보에 기록된 생산 수량의 월 합계</td></tr><tr><td>new_worker_ratio_pct</td><td>생성(기록)</td><td>인사 기록에서 계산한 비율</td></tr></table></div><div class="src">출처: 저자 정리</div></div><figure class="fig" id="fig-m-3" style="margin:16px 0"><div class="cap">[그림 3] 신규 인력 비율 vs 불량률 — 36개월 (주황 = 7·8월)</div><div class="cwrap"><svg data-w="m-sc" role="img" aria-label="신규 인력 비율이 높은 달일수록 불량률이 높다. 오른쪽 위에 몰린 점 대부분이 7·8월이다"></svg></div><div class="src">출처: gyeonggi_monthly.csv, r = 0.73</div></figure><p><span class="fact">사실</span> 상관계수 <b>r = 0.73</b> — 강한 양의 관계(신규 인력 비율이 높은 달에 불량률도 높다).</p><p><b>원인이라 단정할 수 없는 이유 두 가지(예시)</b> — ① <b>교란변수</b>: 신규 인력이 많은 달(7·8월)은 외기 온도(불량률과 r 0.55)와 냉각수 온도(r 0.56)도 높다. 더위가 성형 조건을 흔들어 불량을 늘렸을 수 있다. 실제로 7·8월을 빼면 상관이 <b>0.38</b>로 약해진다. ② <b>관찰 데이터의 한계</b>: 월별 36개 점의 상관일 뿐 실험이 아니다. 시간의 선후(인력이 먼저 바뀌었나)도, 다른 설명(신제품·금형 교체·수주 변화)도 배제되지 않았다. 불량이 많아 인력을 더 뽑았을 가능성(역방향)도 남는다.</p><p><b>교란변수 후보</b> — avg_ambient_temp_c(월 평균 외기 온도). 불량률과 0.55로 함께 움직이고, 신규 인력이 몰리는 7·8월이 가장 더운 달이다. 「신규 인력 비율은 불량률과 관련이 있고 원인 후보이다. 다만 여름 더위와 겹쳐 있어, 같은 계절 안에서 비교하거나 숙련도별 불량을 따로 기록해 확인이 필요하다.」</p><div class="memo"><img data-who="doc" data-mood="e10" alt="" aria-hidden="true"><div><b>박사의 메모</b><p style="margin:4px 0 0">7·8월을 빼도 0.38이 남습니다. 신규 인력의 영향이 「없다」는 뜻이 아니라, 0.73 가운데 상당 부분이 계절과 겹쳐 있다는 뜻입니다.</p></div></div></section>
+<section id="mid-7"><h2>초안 점검 프롬프트와 제출 전 체크리스트</h2><div class="prompt" data-raw="아래는 내가 작성한 중간고사 레포트 초안이다. 다음 기준으로 점검해 줘.
+문장을 대신 써 주지 말고, 고칠 부분과 이유만 알려 줘.
+
+[점검 기준]
+1) 문항 1·2·3의 요구 항목이 모두 들어 있는가
+2) 모든 수치에 근거(표·그래프)가 있는가
+3) &quot;원인이다&quot;처럼 단정한 표현이 있는가
+4) 표와 그래프에 제목이 있는가
+
+[초안]
+(여기에 본인 보고서 붙여 넣기)">아래는 내가 작성한 중간고사 레포트 초안이다. 다음 기준으로 점검해 줘.
+문장을 대신 써 주지 말고, 고칠 부분과 이유만 알려 줘.
+
+[점검 기준]
+1) 문항 1·2·3의 요구 항목이 모두 들어 있는가
+2) 모든 수치에 근거(표·그래프)가 있는가
+3) &quot;원인이다&quot;처럼 단정한 표현이 있는가
+4) 표와 그래프에 제목이 있는가
+
+[초안]
+(여기에 본인 보고서 붙여 넣기)</div><p><b>확인 사항</b> — AI가 파일을 읽지 못하고 일반적인 설명만 하면 「첨부 파일을 실제로 읽어서 계산해 줘」라고 다시 요청합니다. 같은 질문을 두 번 했을 때 수치가 다르면 다시 확인을 요청하고, 일치하는 값을 씁니다. 위 풀이 예시의 숫자와 다르게 나오면, 그 차이 자체가 좋은 검토 거리입니다.</p><div class="fig" id="tab-m-11"><div class="cap"><표 11> 제출 전 체크리스트</div><div class="tw"><table class="tb"><tr><th>#</th><th>확인</th></tr><tr><td class=n>1</td><td>문항 1에서 결측·중복·이상값 건수를 표로 제시했다</td></tr><tr><td class=n>2</td><td>정제 전/후 평균을 비교하고 이유를 썼다</td></tr><tr><td class=n>3</td><td>문항 2에 연간 합계 표와 월별 그래프가 있다</td></tr><tr><td class=n>4</td><td>2026년 1분기 계획과 그 한계를 썼다</td></tr><tr><td class=n>5</td><td>문항 3에 상관계수와 산점도가 있다</td></tr><tr><td class=n>6</td><td>「원인이다」라고 단정하지 않았다</td></tr><tr><td class=n>7</td><td>모든 표·그래프에 제목이 있다</td></tr><tr><td class=n>8</td><td>부록에 프롬프트 원문과 응답 캡처를 첨부했다</td></tr></table></div><div class="src">출처: 과제 안내</div></div></section>
+<section id="refs"><h2>참고 문헌 · 데이터 출처</h2><ol><li>안상선 (2026). 스마트제조 중간고사 레포트 과제 안내 — 경기정밀 제조 데이터 정제·추세·해석.</li><li>안상선 (2026). 「AI로 하는 제조업 데이터 분석 — 제조업의 특성에서 분석의 4단계까지」 강의 교안.</li><li>중소벤처기업부 (2019.5). 스마트공장 지원사업 성과 조사분석 보도자료.</li></ol></section>
+<section id="kgx"><p style="color:var(--muted)">아래는 이 리포트의 지식 색인과 내려받기 꾸러미입니다.</p></section></div></div></main>
+<footer><div class="wrap"><div class="navpn"><a href="index.html">← 8주차 본문</a><a href="../w09/index.html">9주차 시멘트 SHAP·원가 →</a></div><h3 style="margin-top:0">출처와 표기</h3><table><tr><td>데이터</td><td>gyeonggi_line_log.csv · gyeonggi_monthly.csv (가상 기업 · 가상 데이터)</td></tr><tr><td>계산</td><td>analysis/w08_midterm.py</td></tr></table><p>예시값·설명용 모형: 경기정밀과 모든 데이터는 가상입니다. 「크게 벗어난 값」은 정상 범위 폭의 5배 넘게 벗어난 값으로 이 페이지가 정한 기준입니다. 해석 문장은 예시이며 정답이 하나인 것은 아닙니다.</p><p>글 · 안상선 (<a href="https://www.ahnboat.xyz">www.ahnboat.xyz</a>) · (주)M-Robo 대표<br>캐릭터 이름·설정·그림 © 안상선 (<a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a>). 허락 없이 쓸 수 없습니다. 3D 화면은 three.js(MIT)를 씁니다.</p><p><a href="../../index.html">스마트 제조 연구실 첫 화면</a></p></div></footer>
+<script>window.GL={};</script>
+<script>var W=window.W=window.W||{};
+var DM={"L_shape":[879,11],"na":{"timestamp":0,"lot_id":0,"machine":0,"mold_code":0,"barrel_temp_c":0,"mold_temp_c":11,"injection_pressure_bar":0,"cycle_time_sec":0,"part_weight_g":8,"shift":0,"defect_type":0},"dup":15,"desc":{"barrel_temp_c":[206.4,212.0,217.9],"mold_temp_c":[47.29,48.52,120.4],"injection_pressure_bar":[-999.0,165.3,2432.3],"cycle_time_sec":[26.3,28.7,9999.0],"part_weight_g":[40.33,41.01,58.0]},"extreme_n":{"barrel_temp_c":0,"mold_temp_c":143,"injection_pressure_bar":104,"cycle_time_sec":5,"part_weight_g":2},"out":{"barrel_temp_c":158,"mold_temp_c":143,"injection_pressure_bar":111,"cycle_time_sec":38,"part_weight_g":2},"extreme":{"barrel_temp_c":[],"mold_temp_c":[117.2,117.5,117.6,117.7,117.8,117.9,118.0,118.1],"injection_pressure_bar":[-999.0,2307.6,2314.8,2316.3,2325.0,2326.4,2327.9,2329.3],"cycle_time_sec":[116.9,119.6,121.2,9999.0],"part_weight_g":[58.0]},"press_top":[2412.0,2412.0,2414.9,2416.3,2419.2,2419.2,2426.5,2432.3],"press_low":[-999.0,-999.0,-999.0,-999.0,-999.0,159.1],"defect":{"양품":859,"미 성형":5,"찍힘":5,"변형":4,"미성형":3,"버":3},"machine":{"IM-02":293,"IM-03":292,"IM-01":290,"im-01":3,"im-03":1},"shift":{"주간":441,"야간":438},"press_mean":{"before":406.71,"dedup":403.24,"clean":165.0,"median_before":165.3,"n_before":879,"n_clean":763},"press_units":{"mpa_like":0,"psi_like":99},"weight_units":{"kg_like":0},"temp_units":{"F_like":0},"annual":[["2023",1407200],["2024",1494400],["2025",1576400]],"yoy":[null,6.2,5.5],"monthly":[["2023-01",20,100200,2.63,9.4,0.9,15.5,97000],["2023-02",19,99600,2.59,9.6,0.6,15.0,108000],["2023-03",21,123100,2.55,5.7,6.8,17.7,110500],["2023-04",21,132400,2.37,6.3,13.8,20.3,143400],["2023-05",20,121900,2.68,6.2,20.2,22.5,119700],["2023-06",20,118800,2.89,6.6,23.2,23.6,118200],["2023-07",21,117800,3.87,15.4,26.2,25.3,131800],["2023-08",20,99300,3.31,16.2,27.3,25.8,101700],["2023-09",19,117500,2.77,5.2,22.5,24.0,114400],["2023-10",20,127700,2.7,7.1,14.9,20.0,135400],["2023-11",20,123100,2.35,7.4,7.3,17.7,116400],["2023-12",21,125800,3.18,10.2,2.5,16.6,137700],["2024-01",21,110700,2.69,10.2,-0.4,14.2,120500],["2024-02",18,100100,2.8,8.0,1.8,16.0,94700],["2024-03",21,126500,2.51,5.7,4.6,16.6,120300],["2024-04",21,138200,2.69,7.3,12.0,18.9,145800],["2024-05",20,127700,2.93,5.4,19.5,22.8,135100],["2024-06",20,126100,2.94,5.4,22.8,25.0,125700],["2024-07",21,126700,3.4,15.2,26.5,25.4,127900],["2024-08",20,105300,3.46,14.3,26.6,25.5,103000],["2024-09",19,126800,2.93,6.5,21.4,23.5,132400],["2024-10",21,146700,2.24,5.5,13.9,20.3,159700],["2024-11",20,133100,2.82,5.0,6.8,17.7,124600],["2024-12",20,126500,3.16,8.8,1.1,15.1,133300],["2025-01",20,113800,2.36,10.1,0.4,14.6,120100],["2025-02",19,115100,2.71,9.2,1.4,15.8,119500],["2025-03",21,139700,2.14,7.0,7.1,17.7,141200],["2025-04",21,144100,2.38,8.5,14.8,20.1,134600],["2025-05",19,104000,3.32,17.8,17.8,21.4,114000],["2025-06",20,140800,2.61,6.7,22.4,23.5,157900],["2025-07",21,132400,3.55,14.7,26.9,25.3,133000],["2025-08",20,116000,3.59,15.2,26.7,24.6,123800],["2025-09",20,142400,2.9,7.9,22.2,24.1,131200],["2025-10",19,142100,2.8,6.0,13.3,19.3,142700],["2025-11",20,143400,2.06,6.5,8.0,17.5,145900],["2025-12",21,142600,2.92,9.7,1.4,15.2,146500]],"mon_mean":{"01":108233,"02":104933,"03":129767,"04":138233,"05":117867,"06":128567,"07":125633,"08":106867,"09":128900,"10":138833,"11":133200,"12":131633},"mon_days":{"01":20.3,"02":18.7,"03":21.0,"04":21.0,"05":19.7,"06":20.0,"07":21.0,"08":20.0,"09":19.3,"10":20.0,"11":20.0,"12":20.7},"low3":{"2023":["08","02","01"],"2024":["02","08","01"],"2025":["05","01","02"]},"perday_mean":{"01":5324,"02":5620,"03":6179,"04":6583,"05":5985,"06":6428,"07":5983,"08":5343,"09":6659,"10":6950,"11":6660,"12":6369},"plan2026":[["2025-01",113800,20],["2025-02",115100,19],["2025-03",139700,21]],"jan_mar_3y":[["2023-01",100200],["2023-02",99600],["2023-03",123100],["2024-01",110700],["2024-02",100100],["2024-03",126500],["2025-01",113800],["2025-02",115100],["2025-03",139700]],"r_def_new":0.73,"r_matrix":{"new_worker_ratio_pct":0.73,"avg_ambient_temp_c":0.55,"coolant_temp_c":0.56,"operating_days":-0.03,"production_qty":-0.35,"order_qty":-0.22},"r_new_temp":0.33,"r_new_cool":0.31,"r_wo_summer":0.38,"scatter":[[9.4,2.63,"2023-01"],[9.6,2.59,"2023-02"],[5.7,2.55,"2023-03"],[6.3,2.37,"2023-04"],[6.2,2.68,"2023-05"],[6.6,2.89,"2023-06"],[15.4,3.87,"2023-07"],[16.2,3.31,"2023-08"],[5.2,2.77,"2023-09"],[7.1,2.7,"2023-10"],[7.4,2.35,"2023-11"],[10.2,3.18,"2023-12"],[10.2,2.69,"2024-01"],[8.0,2.8,"2024-02"],[5.7,2.51,"2024-03"],[7.3,2.69,"2024-04"],[5.4,2.93,"2024-05"],[5.4,2.94,"2024-06"],[15.2,3.4,"2024-07"],[14.3,3.46,"2024-08"],[6.5,2.93,"2024-09"],[5.5,2.24,"2024-10"],[5.0,2.82,"2024-11"],[8.8,3.16,"2024-12"],[10.1,2.36,"2025-01"],[9.2,2.71,"2025-02"],[7.0,2.14,"2025-03"],[8.5,2.38,"2025-04"],[17.8,3.32,"2025-05"],[6.7,2.61,"2025-06"],[14.7,3.55,"2025-07"],[15.2,3.59,"2025-08"],[7.9,2.9,"2025-09"],[6.0,2.8,"2025-10"],[6.5,2.06,"2025-11"],[9.7,2.92,"2025-12"]]};
+
+var K=window.K=window.K||{};
+K.NS='http://www.w3.org/2000/svg';
+K.el=function(t,a,p){var e=document.createElementNS(K.NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;};
+K.f=function(v,d){return (+v).toFixed(d==null?1:d);};
+K.w=function(v){return Math.round(v).toLocaleString('ko-KR');};
+K.btns=function(box,labels,on,start){box.innerHTML='';labels.forEach(function(t,i){var b=document.createElement('button');b.className='bt';b.type='button';b.innerHTML=t;b.onclick=function(){K.pick(box,i);on(i);};box.appendChild(b);});K.pick(box,start||0);on(start||0);};
+K.pick=function(box,i){Array.prototype.forEach.call(box.querySelectorAll('.bt'),function(x,j){x.classList.toggle('on',j==i);});};
+K.say=function(who,mood,html){var n={doc:'박사',asst:'조수(하루)',fly:'초파리 연구원',robo:'주판봇',sia:'인턴 시아',moa:'인턴 모아'}[who];return '<div class="say" data-who="'+who+'"><img class="who" alt="" aria-hidden="true" src="'+Cast.src(who,mood)+'"><div class="bub"><b class="name">'+n+'</b><p>'+html+'</p></div></div>';};
+/* 산점도: o={pts:[[x,y,색,제목]], xr:[lo,hi], yr:[lo,hi], xl, yl, lines:[{p:[[x,y],...],c,dash}], hl:[y], vl:[x], w,h} */
+K.scatter=function(svg,o){svg.innerHTML='';var W=o.w||640,H=o.h||280,L=52,R=12,T=14,B=38;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('class','chart');
+ var X=function(v){return L+(W-L-R)*(v-o.xr[0])/(o.xr[1]-o.xr[0]);},Y=function(v){return T+(H-T-B)*(1-(v-o.yr[0])/(o.yr[1]-o.yr[0]));};
+ for(var g=0;g<=4;g++){var v=o.yr[0]+(o.yr[1]-o.yr[0])*g/4,y=Y(v);K.el('line',{x1:L,x2:W-R,y1:y,y2:y,stroke:'#363a52'},svg);K.el('text',{x:L-6,y:y+4,'text-anchor':'end'},svg).textContent=o.fy?o.fy(v):Chart.nice(v);
+  var u=o.xr[0]+(o.xr[1]-o.xr[0])*g/4;K.el('text',{x:X(u),y:H-20,'text-anchor':'middle'},svg).textContent=o.fx?o.fx(u):Chart.nice(u);}
+ if(o.xl)K.el('text',{x:(L+W-R)/2,y:H-4,'text-anchor':'middle',style:'fill:#a9a6bd'},svg).textContent=o.xl;
+ if(o.yl){var t=K.el('text',{x:12,y:(T+H-B)/2,'text-anchor':'middle',transform:'rotate(-90 12 '+((T+H-B)/2)+')',style:'fill:#a9a6bd'},svg);t.textContent=o.yl;}
+ (o.hl||[]).forEach(function(v){K.el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),stroke:'#f1b646','stroke-dasharray':'4 4'},svg);});
+ (o.vl||[]).forEach(function(v){K.el('line',{x1:X(v),x2:X(v),y1:T,y2:H-B,stroke:'#f0604d','stroke-dasharray':'3 3'},svg);});
+ (o.pts||[]).forEach(function(p){var c=K.el('circle',{cx:X(p[0]),cy:Y(p[1]),r:o.r||3,fill:p[2]||'#82b8ff','fill-opacity':o.op||.7},svg);if(p[3]){K.el('title',{},c).textContent=p[3];}});
+ (o.lines||[]).forEach(function(l){var d='';l.p.forEach(function(q,i){d+=(i?'L':'M')+X(q[0]).toFixed(1)+' '+Y(q[1]).toFixed(1);});K.el('path',{d:d,fill:'none',stroke:l.c||'#f1b646','stroke-width':l.w||2.5,'stroke-dasharray':l.dash||''},svg);if(l.dots)l.p.forEach(function(q){K.el('circle',{cx:X(q[0]),cy:Y(q[1]),r:4,fill:l.c||'#f1b646'},svg);});});
+ return {X:X,Y:Y};};
+/* 가로 막대: items=[[이름,값,색]] · o.fmt · o.max · o.zero(가운데 0) */
+K.hbars=function(svg,items,o){o=o||{};svg.innerHTML='';var W=o.w||640,rh=o.rh||26,L=o.L||130,R=60,H=items.length*rh+12;svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('class','chart');
+ var mx=o.max||Math.max.apply(null,items.map(function(i){return Math.abs(i[1])}))||1,mid=o.zero?L+(W-L-R)/2:L,sc=o.zero?(W-L-R)/2/mx:(W-L-R)/mx;
+ if(o.zero)K.el('line',{x1:mid,x2:mid,y1:2,y2:H-6,stroke:'#6b6f86'},svg);
+ items.forEach(function(it,i){var y=6+i*rh,v=it[1],x0=v<0?mid+v*sc:mid;K.el('text',{x:L-8,y:y+rh*.62,'text-anchor':'end'},svg).textContent=it[0];
+  var r=K.el('rect',{x:x0,y:y+3,width:Math.max(1,Math.abs(v)*sc),height:rh-8,rx:3,fill:it[2]||'#2bb3a8'},svg);K.el('title',{},r).textContent=it[0]+' '+(o.fmt?o.fmt(v):v);
+  K.el('text',{x:v<0?x0-4:x0+Math.abs(v)*sc+4,y:y+rh*.62,'text-anchor':v<0?'end':'start',style:'fill:#eceaf3'},svg).textContent=o.fmt?o.fmt(v):v;});};
+K.table=function(head,rows,o){o=o||{};return '<table class="tb"><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+rows.map(function(r,i){return '<tr'+(o.hl&&o.hl(r,i)?' style="background:rgba(43,179,168,.16)"':'')+'>'+r.map(function(c){return '<td'+(typeof c=='number'?' class="n"':'')+'>'+(typeof c=='number'?c.toLocaleString('ko-KR'):c)+'</td>'}).join('')+'</tr>'}).join('')+'</table>';};
+/* 고르기 퀴즈 묶음: items=[[질문,[보기],정답,풀이]] */
+K.picks=function(box,items){box.innerHTML=items.map(function(q,i){return '<div class="q" style="margin:10px 0"><p style="margin:0 0 6px">'+(i+1)+'. '+q[0]+'</p><div class="ctrl" data-i="'+i+'">'+q[1].map(function(o,j){return '<button class="bt" type="button" data-j="'+j+'">'+o+'</button>'}).join('')+'</div><div class="eq" style="min-height:0"></div></div>'}).join('');
+ Array.prototype.forEach.call(box.querySelectorAll('.ctrl'),function(c){var q=items[+c.dataset.i];Array.prototype.forEach.call(c.querySelectorAll('.bt'),function(b){b.onclick=function(){var ok=+b.dataset.j===q[2];Array.prototype.forEach.call(c.querySelectorAll('.bt'),function(x){x.classList.remove('ok','no')});b.classList.add(ok?'ok':'no');c.nextElementSibling.innerHTML=(ok?'✔ ':'✘ ')+q[3];};});});};
+
+W['m-mon']=function(s){var M=DM.monthly;Chart.line(s,{labels:M.map(function(r){return r[0].slice(2)}),series:[{name:'production_qty',values:M.map(function(r){return r[2]}),color:'#2bb3a8',dots:true}],h:240,ticks:12});};
+W['m-press']=function(s){var p=DM.press_mean;K.hbars(s,[['정제 전 (n 879)',p.before,'#f0604d'],['중복 제거',p.dedup,'#f1b646'],['+ 이상값 제외 (n 763)',p.clean,'#2bb3a8'],['참고 · psi 환산해 살림',164.82,'#82b8ff']],{L:190,fmt:function(v){return K.f(v,2)+' bar'}});};
+W['m-sc']=function(s){K.scatter(s,{pts:DM.scatter.map(function(r){var su=/-0[78]$/.test(r[2]);return [r[0],r[1],su?'#f1b646':'#82b8ff',r[2]+' · 신규 '+r[0]+'% · 불량 '+r[1]+'%']}),xr:[4,19],yr:[1.9,4],xl:'new_worker_ratio_pct (%)',yl:'defect_rate_pct (%)',r:5});};
+
+</script>
+<script src="../../assets/lab.js"></script></body></html>

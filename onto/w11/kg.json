@@ -1,0 +1,748 @@
+{
+ "version": "1.0",
+ "page": "w11",
+ "nodes": [
+  {
+   "id": "lab:work/ahn2026smw11",
+   "type": "Work",
+   "label": {
+    "ko": "안상선 (2026) 스마트 제조 11 강의 자료",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#kgx",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-01",
+   "type": "Concept",
+   "label": {
+    "ko": "「불량」은 느낌이 아니라 기준표에서 나온다 — 체크리스트",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "「불량인가?」에 답하려면 먼저 무엇을, 어떻게 재서, 얼마까지 괜찮은지 적힌 표가 있어야 합니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-01-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "체크리스트에 「측정법」 열이 있는 이유는?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-02",
+   "type": "Concept",
+   "label": {
+    "ko": "왜 「± 얼마」가 붙나 — 허용 오차와 정규분포",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "작은 원인이 여럿 겹친 측정값은 대개 종 모양이 됩니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w11-02",
+   "type": "Limitation",
+   "label": {
+    "ko": "규격 5.00 ± 0.25mm는 수업용 가정입니다. 규격이 바뀌면 규격 밖 개수와 Cpk가 모두 바뀝니다.",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-2",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "규격 5.00 ± 0.25mm는 수업용 가정입니다. 규격이 바뀌면 규격 밖 개수와 Cpk가 모두 바뀝니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-02-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "정규분포에서 ±2σ 안에 드는 비율은 약?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-03",
+   "type": "Concept",
+   "label": {
+    "ko": "z 값과 Cpk — 규격 안에 얼마나 여유 있게 드나",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "규격 끝이 평균에서 σ 몇 개 떨어져 있느냐가 불량률을 정합니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-03-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "규격 5.00 ± 0.25, 평균 5.00, σ 0.05인 공정의 Cpk는?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-04",
+   "type": "Concept",
+   "label": {
+    "ko": "전부 잴 수 있을까? — 검사와 검수",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "전수 검사가 어려운 네 가지 이유 — 속도(라인은 1초에 몇 개, 정밀 측정은 1개에 몇 분) · 비용(장비·사람·시간) · 부숴야 아는 것(강도·내부 균열) · 체크리스트 부재(무엇을 얼마까지 볼지 정해지지 않으면 잴 수 없다)."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-04-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "AI 학습에 검수 기록이 부족한 가장 큰 이유는?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-05",
+   "type": "Concept",
+   "label": {
+    "ko": "라벨이 뭐예요? — 그리고 첫 번째 어려움, 불량은 드물다",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "분류 모형은 「측정값 → 정상/불량」 짝을 수백, 수천 개 보고 규칙을 배웁니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-05-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "불량 2%인 데이터에서 「전부 정상」 모형의 정확도와 재현율은?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-06",
+   "type": "Concept",
+   "label": {
+    "ko": "두 번째 어려움 — 유형별로 잘 나뉜 라벨은 더 귀하다",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "AI4I 미니의 고장 13건을 원인 다섯 가지로 나누면 유형당 1~4건입니다(twf 4 · hdf 4 · osf 3 · pwf 2 · rnf 1, 원인 건수 14)."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-06-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "유형별 라벨을 쉽게 붙이려면 체크리스트를 어떻게 짜나?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-07",
+   "type": "Concept",
+   "label": {
+    "ko": "체크리스트로 다시 판정해 보니 — 라벨과 맞지 않는다",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-7",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "가정한 체크리스트(폭 4.75~5.25 · 거칠기 5.0µm 이하 · 초음파 평균 ± 3σ · 오븐 180~215℃)로 1,000개를 다시 판정했습니다."
+   }
+  },
+  {
+   "id": "lab:limit/sm-w11-07",
+   "type": "Limitation",
+   "label": {
+    "ko": "체크리스트 네 항목과 그 기준은 수업용 가정입니다. 실제 라벨 기준은 파일에 없습니다.",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-7",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "체크리스트 네 항목과 그 기준은 수업용 가정입니다. 실제 라벨 기준은 파일에 없습니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-07-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "라벨과 체크리스트가 크게 어긋날 때 데이터만으로 할 수 있는 결론은?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-7",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-08",
+   "type": "Concept",
+   "label": {
+    "ko": "같은 방법, 다른 결과 — 데이터 양보다 라벨의 질",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-8",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "같은 방법(5번 나눠 시험하는 교차검증)을 두 데이터에 썼습니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-08-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "AI4I 100행이 판정 데이터 1,000행보다 잘 맞힌 가장 큰 이유는?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-8",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-09",
+   "type": "Concept",
+   "label": {
+    "ko": "KTX 바퀴 속 미세 균열 — 부술 수 없는 부품은 소리로 본다",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-9",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "KTX 바퀴나 감속기 기어는 잘라서 확인하면 그 부품을 못 씁니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-09-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "KTX 바퀴 초음파로 균열 분류 모형을 만들 때 가장 먼저 확보할 것은?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-9",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-10",
+   "type": "Concept",
+   "label": {
+    "ko": "Colab 실습 — 노트북 여덟 단계",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-10",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "내려받기: defect_labeling_practice.ipynb(데이터가 안에 들어 있어 업로드 없이 바로 실행) · ai4i_2024_mini.csv · 불량품_판정_데이터.csv."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-10-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "노트북 8단계 「내 코멘트」에서 지킬 것은?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-10",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w11-11",
+   "type": "Concept",
+   "label": {
+    "ko": "코드 프롬프트 카드 — 받은 코드, 그대로 믿지 않는다",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#sec-11-11",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "노트북 대신 생성형 AI에게 코드를 직접 받아 보려면, 카드를 복사해 붙여 넣고 받은 코드를 Colab 새 셀에서 실행합니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w11-11-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "카드 F의 역할은?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#q-sec-11-11",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:sim/sm-w11-duel",
+   "type": "Simulation",
+   "label": {
+    "ko": "대결 — 이 불량 판정 모형, 현장에 바로 써도 될까?",
+    "en": ""
+   },
+   "page": "w11",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "이 불량 판정 모형, 현장에 바로 써도 될까?"
+   }
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/sm-w11-01",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-01",
+   "p": "lab:derivedFrom",
+   "o": "lab:work/ahn2026smw11",
+   "anchor": "#sec-11-1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w11-01-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-01",
+   "anchor": "#q-sec-11-1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-02",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-01",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w11-02",
+   "anchor": "#sec-11-2",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w11-02",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w11-02",
+   "anchor": "#sec-11-2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w11-02-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-02",
+   "anchor": "#q-sec-11-2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-03",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-02",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w11-03",
+   "anchor": "#sec-11-3",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w11-03-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-03",
+   "anchor": "#q-sec-11-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-04",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-03",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w11-04",
+   "anchor": "#sec-11-4",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w11-04-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-04",
+   "anchor": "#q-sec-11-4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-05",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-04",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w11-05",
+   "anchor": "#sec-11-5",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w11-05-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-05",
+   "anchor": "#q-sec-11-5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-06",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-05",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w11-06",
+   "anchor": "#sec-11-6",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w11-06-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-06",
+   "anchor": "#q-sec-11-6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-07",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-06",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w11-07",
+   "anchor": "#sec-11-7",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w11-07",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w11-07",
+   "anchor": "#sec-11-7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w11-07-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-07",
+   "anchor": "#q-sec-11-7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-08",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-8",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-07",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w11-08",
+   "anchor": "#sec-11-8",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w11-08-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-08",
+   "anchor": "#q-sec-11-8",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-09",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-9",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-08",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w11-09",
+   "anchor": "#sec-11-9",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w11-09-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-09",
+   "anchor": "#q-sec-11-9",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-10",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-09",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w11-10",
+   "anchor": "#sec-11-10",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w11-10-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-10",
+   "anchor": "#q-sec-11-10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-11",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w11",
+   "anchor": "#sec-11-11",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-10",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w11-11",
+   "anchor": "#sec-11-11",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w11-11-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w11-11",
+   "anchor": "#q-sec-11-11",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w11-01",
+   "p": "lab:demonstratedBy",
+   "o": "lab:sim/sm-w11-duel",
+   "anchor": "#duel",
+   "confidence": "medium"
+  }
+ ]
+}

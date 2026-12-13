@@ -1,0 +1,35 @@
+{
+ "title": "라벨 33개 중 26개는 왜 기준을 통과했나? — 불량품 판정 1,000개의 라벨 점검",
+ "number": "w11-R",
+ "series": "스마트 제조 연구실",
+ "about": [
+  "lab:claim/sm-w11-finding"
+ ],
+ "basedOn": [
+  "ahn2026smw11r"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-13",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/smart_product/weeks/w11/practice.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "finding report",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 라벨 33개 중 26개는 왜 기준을 통과했나? — 불량품 판정 1,000개의 라벨 점검. 스마트 제조 연구실 w11-R, v1.0."
+}

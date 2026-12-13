@@ -10,13 +10,39 @@ function hudButtons(stage, items, onPick, start = 0) {
 const crowd = (x, z) => [{ key: 'x1', x, z, pose: 'cheer', tip: '미공개 X1' }, { key: 'x2', x: x + 1.4, z: z - .2, pose: 'think', tip: '미공개 X2' }, { key: 'x3', x: x + 2.6, z: z + .2, pose: 'wave', tip: '미공개 X3' }];
 const rng = s => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 
+
+// 12~14주 공용 · H빔 라인 (한빛금속, 가상) — 절단·용접 3대·도장 건조 오븐·검사·출하 + 주차별 게시판
+async function hbeam(api, stage, wk) {
+  const T = { 12: 'H빔 라인 · 생산일보와 점검일지', 13: 'H빔 라인 · 품질보고서와 8D', 14: 'H빔 라인 · 작업지시서와 SOP' }[wk];
+  wall(api, { title: '한빛금속(가상) ' + T, len: 50 });
+  processLine(api, [
+    { type: 'cutter', name: '절단', tip: 'H빔 소재 절단', w: 2 },
+    { type: 'robot', name: '용접 1·2·3호', tip: '용접기 3대 · 1대당 시간당 5본 (라인 15본/시)', w: 3, ly: 5, opts: { ph: 0 } },
+    { type: 'oven', name: '도장 건조 오븐', tip: '평소 176.5 ± 3σ → 173.6~179.4°C · 버너 2번 노즐', w: 5, opts: { len: 5 } },
+    { type: 'gate', name: '도막·외관 검사', tip: '도막 두께 기준 80µm · NG 판정', w: 2.2, opts: { color: '#5ee39c' } },
+    { type: 'packer', name: '출하', tip: '로트 HB-1211-03 등', w: 2.6 },
+  ], { x0: -19, z: 1.2, colors: ['#9aa5aa', '#c9a24a', '#5c7d8f', '#dfe6e8'], speed: .028, items: 9 });
+  const g = api.group({ x: -14, z: -7.6 });
+  let bars = [], title = '';
+  if (wk === 12) { bars = [['08', 15], ['09', 16], ['10', 14], ['11', 15], ['12', 0], ['13', 9], ['14', 8], ['15', 13], ['16', 15]]; title = '12/11 주간조 시간대별 생산(본) · 13~15시 오븐 168°C'; }
+  if (wk === 13) { bars = [['도장', 24], ['용접', 15], ['치수', 9], ['스크래치', 7], ['기타', 4]]; title = '주간 NG 59본 파레토 · 도장 두께 부족 40.7%'; }
+  if (wk === 14) { bars = [['기본 능력', 240], ['노즐 청소', -10], ['용접 3호', -3.3], ['가용', 226.7], ['계획', 226]]; title = '능력 계산(본) · 여유 0.7본 ⚠'; }
+  const mx = Math.max(...bars.map(b => Math.abs(b[1])));
+  bars.forEach((b, i) => { const h = Math.max(.08, Math.abs(b[1]) / mx * 4); const c = b[1] < 0 ? '#f0604d' : (wk === 12 && (b[0] === '13' || b[0] === '14')) || (wk === 13 && i === 0) ? '#f1b646' : '#2bb3a8';
+    api.box(1, h, 1, c, { parent: g, x: i * 1.35, y: h / 2, tip: `<b>${b[0]}</b> · ${b[1]}` }); api.label(b[0], { parent: g, x: i * 1.35, y: h + .5, size: .4, bg: 'none' }); });
+  api.label(title, { parent: g, x: (bars.length - 1) * .67, y: 5.5, size: .55 });
+  const DOCS = { 12: ['생산일보', '점검일지'], 13: ['품질 주간보고', '8D 시정조치'], 14: ['작업지시서', 'SOP-07', '현장 게시 한 장'] }[wk];
+  DOCS.forEach((d, i) => { const x = 8 + i * 3.2; api.box(2.6, 3.2, .12, '#f3efe2', { x, y: 3, z: -8.7, tip: `<b>${d}</b> · AI 초안 → 사람 검수 → 결재` }); api.label(d, { x, y: 4.2, z: -8.5, size: .45, bg: 'none', color: '#1d1d1d' }); for (let k = 0; k < 4; k++) api.box(2, .08, .02, '#9aa5aa', { x, y: 3.4 - k * .45, z: -8.62 }); });
+  await api.chars([{ key: 'doctor', x: 3, z: 6.4, ry: -.3, pose: 'explain' }, { key: 'haru', x: 1.2, z: 6.7, pose: 'hold' }, { key: 'fruitfly', x: 9, z: -4.4, ry: Math.PI * .9, pose: 'think' }, { key: 'jupanbot', x: -4, z: -3.6, ry: .8, pose: 'cheer' }, { key: 'sia', x: 12, z: 5.6, pose: 'referee' }, { key: 'moa', x: 13.6, z: 5.9, pose: 'hold' }, ...crowd(-17, 6.5)]);
+}
+
 export const scenes = {
 
   // 첫 화면 · 15주 캠퍼스 공장
   async hub(api, stage) {
     const C = window.CHAPS || [];
     const col = { built: '#2bb3a8', review: '#f1b646', slot: '#4a4f63', app: '#82b8ff' };
-    const TYPE = { w01: 'injection', w02: 'cutter', w03: 'freezer', w04: 'oven', w05: 'cnc', w06: 'tank', w07: 'gate', w08: 'panel', w09: 'robot', w10: 'cnc', w11: 'panel', w12: 'packer', w13: 'rack', w14: 'robot', w15: 'tank', appA: 'rack', appB: 'cnc' };
+    const TYPE = { w01: 'injection', w02: 'cutter', w03: 'freezer', w04: 'oven', w05: 'cnc', w06: 'tank', w07: 'gate', w08: 'panel', w09: 'tank', w10: 'gate', w11: 'panel', w12: 'robot', w13: 'oven', w14: 'packer', w15: 'tank', appA: 'rack', appB: 'cnc' };
     wall(api, { title: '스마트 제조 연구실 — 15주 공장 캠퍼스', len: 56, z: -12 });
     const pos = [];
     C.forEach((c, i) => {
@@ -234,6 +260,68 @@ export const scenes = {
     P.panel(api, { x: 14, z: -2, tip: '검토 화면 · 한 사람 2~3분' });
     await api.chars([{ key: 'doctor', x: 12, z: -3.4, ry: -.8, pose: 'referee' }, { key: 'haru', x: 7.5, z: 6.2, pose: 'hold' }, { key: 'fruitfly', x: -3, z: -5.6, ry: Math.PI, pose: 'think' }, { key: 'jupanbot', x: -1.2, z: -5.8, ry: Math.PI, pose: 'cheer' }, { key: 'sia', x: -10, z: -6, ry: Math.PI, pose: 'referee' }, { key: 'moa', x: 9.2, z: 6.5, pose: 'hold' }, ...crowd(-16, 6.5)]);
   },
+
+  // 9주차 · 시멘트 공장 — 사일로·회전 가마·냉각기·분쇄기·혼합·출하 + SHAP 막대 + 단가별 최적 배합
+  async w09(api, stage) {
+    wall(api, { title: '시멘트 공장 · 무엇이 강도를 정하고, 얼마에 만들 것인가', len: 50 });
+    processLine(api, [
+      { type: 'tank', name: '원료 사일로', tip: '석회석·점토 → 성분 CaO·SiO2·Al2O3·Fe2O3 (LSF·SM·AM)', w: 2.6, opts: { r: 1.1, h: 3.4 } },
+      { type: 'oven', name: '회전 가마(킬른)', tip: 'kiln_temp · o2_pct — 원료가 나쁜 날 온도를 올려 보상한다(교란)', w: 6, opts: { len: 6, color: '#8a5a3a' } },
+      { type: 'freezer', name: '클링커 냉각', tip: 'free_CaO — 반응하지 못하고 남은 석회', w: 3, opts: { len: 3 } },
+      { type: 'cutter', name: '분쇄(밀)', tip: 'blaine 분말도 ↔ mill_kwh 분쇄 전력 (상관 0.72) · 3,800 이후 포화', w: 2 },
+      { type: 'hopper', name: '석고·슬래그 혼합', tip: 'clinker + gypsum + limestone + slag (+ flyash) = 1', w: 2, opts: { color: '#9aa5aa' } },
+      { type: 'tank', name: '출하 사일로', tip: '28일 압축강도 strength_28d — 목표 42.5 + 마진 2.9', w: 2.6, opts: { r: 1, h: 3, color: '#d8dde0' } },
+    ], { x0: -19.5, z: 1.2, colors: ['#c9a26a', '#8a5a3a', '#6b6f86', '#c9d6d8'], speed: .03, items: 12 });
+    const D = window.D9 || {}; const imp = D.imp2 ? Object.entries(D.imp2).slice(0, 6) : [];
+    const g = api.group({ x: -14, z: -7 });
+    imp.forEach(([k, v], i) => { const c = k === 'kiln_temp' ? '#f1b646' : k === 'mill_kwh' ? '#9aa5aa' : '#2bb3a8'; api.box(1, v * 4, 1, c, { parent: g, x: i * 1.5, y: v * 2, tip: `<b>${k}</b><br>평균 |SHAP| ${v.toFixed(2)} MPa` }); api.label(k, { parent: g, x: i * 1.5, y: v * 4 + .5, size: .42, bg: 'none' }); });
+    api.label('SHAP 중요도 상위 6 (파생 변수 모델)', { parent: g, x: 3.7, y: 5.4, size: .55 });
+    const S = D.scen || []; const sg = S.map((r, j) => { const q = api.group({ x: 9, z: -6.5 }); q.visible = j === 0;
+      [['클링커', r[1], '#9aa5aa'], ['슬래그', r[2], '#2bb3a8'], ['석회석+석고', r[3] + r[4], '#f1b646']].forEach((m, i) => { api.box(1.3, Math.max(.05, m[1] * 5), 1.3, m[2], { parent: q, x: i * 1.8, y: Math.max(.05, m[1] * 5) / 2, tip: `<b>${m[0]}</b> ${(m[1] * 100).toFixed(1)}%` }); api.label(m[0], { parent: q, x: i * 1.8, y: m[1] * 5 + .6, size: .42, bg: 'none' }); });
+      api.label(`슬래그 ${r[0].toLocaleString()}원 → ${r[6].toLocaleString()}원/t`, { parent: q, x: 1.8, y: 5.6, size: .55 }); return q; });
+    if (sg.length) hudButtons(stage, S.map(r => '슬래그 ' + (r[0] / 1000) + '천원'), i => { sg.forEach((q, j) => { q.visible = i === j; }); api.render && api.render(); });
+    await api.chars([{ key: 'doctor', x: -3, z: 6.4, ry: -.2, pose: 'explain' }, { key: 'haru', x: -4.8, z: 6.6, pose: 'hold' }, { key: 'fruitfly', x: 7, z: -2.6, ry: -.6, pose: 'think' }, { key: 'jupanbot', x: -8, z: -3.2, ry: .6, pose: 'cheer' }, { key: 'sia', x: 12, z: 5.6, pose: 'referee' }, { key: 'moa', x: 13.6, z: 5.9, pose: 'hold' }, ...crowd(-17, 6.5)]);
+  },
+
+  // 10주차 · 대형 기어 공장 + 출하 운송 세 갈래(해상·육상·항공)
+  async w10(api, stage) {
+    wall(api, { title: '대형 기어 공장 · A편 판정·수명 / B편 원가·납기', len: 50 });
+    processLine(api, [
+      { type: 'hopper', name: '소재(billet)', tip: '재료 등급 — 표준 ×1.0 · 강화 ×1.35 · 프리미엄 ×1.9', w: 2 },
+      { type: 'cnc', name: '치형 가공', tip: '가동 속도 — 정상 · 야간 · 급가공', w: 3, ly: 5.2 },
+      { type: 'oven', name: '열처리 HT-A·B·C', tip: 'heat_treat_batch — 같은 오븐에서 구운 묶음', w: 4.4, opts: { len: 4.4 } },
+      { type: 'gate', name: '출하 검사', tip: 'tooth_wear · roughness · vibration · oil_temp · load_cycles → 양품 · 불량 · 판정불가', w: 2.2, opts: { color: '#f1b646' } },
+      { type: 'packer', name: '포장·출하', tip: '계약 납기 21일 · 지연 하루 400만 원 · 상한 3,000만 원 (가상)', w: 2.6 },
+    ], { x0: -19, z: 1.2, colors: ['#9aa5aa', '#c9a24a', '#e8d39a', '#dfe6e8'], speed: .03, items: 10, itemShape: 'cyl', onItem: (m, px, k) => {
+      if (m.userData.last == null || px < m.userData.last) m.userData.lab = Math.random(); m.userData.last = px; if (k >= 3) m.material = api.mat(m.userData.lab < .55 ? '#5ee39c' : m.userData.lab < .8 ? '#f0604d' : '#f1b646'); } });
+    const MODES = [['해상 14일 · 300만', '#3f7fb5', -8], ['육상 7일 · 600만', '#f1b646', 0], ['항공 2일 · 1,500만', '#d672d6', 8]];
+    const veh = MODES.map((m, i) => { const v = api.box(1.6, .9, 1, m[1], { x: m[2], z: -6, y: i === 2 ? 2.5 : .6, tip: `<b>${m[0]}</b>` }); api.label(m[0], { x: m[2], y: 4, z: -6, size: .5 }); return v; });
+    api.tick(t => veh.forEach((v, i) => { v.position.z = -6 + Math.sin(t * (.4 + i * .5)) * 1.2; }));
+    api.label('B편 · 총비용 = 제조 + 재작업 + 운송 + max(0, 지연 × 400만)', { x: 0, y: 7.6, z: -10.5, size: .6, border: '#2bb3a8' });
+    await api.chars([{ key: 'doctor', x: 3, z: 6.4, ry: -.3, pose: 'explain' }, { key: 'haru', x: 1.2, z: 6.7, pose: 'hold' }, { key: 'fruitfly', x: -6, z: -2.4, ry: Math.PI * .8, pose: 'think' }, { key: 'jupanbot', x: 11, z: -3, ry: -1, pose: 'cheer' }, { key: 'sia', x: 12, z: 5.6, pose: 'referee' }, { key: 'moa', x: 13.6, z: 5.9, pose: 'hold' }, ...crowd(-17, 6.5)]);
+  },
+
+  // 11주차 · 부품 검사실 — 치수·거칠기·초음파·오븐 기록 + 라벨 상자 + 폭 분포
+  async w11(api, stage) {
+    wall(api, { title: '부품 검사실 · 불량품은 누가 정하나', len: 48 });
+    processLine(api, [
+      { type: 'rack', name: '로트 입고', tip: '검수 — 수량·외관·서류 (측정값은 남지 않는다)', w: 2.8, opts: { n: 2 } },
+      { type: 'gate', name: '치수 측정', tip: '폭 with_mm · 규격(가정) 5.00 ± 0.25 mm', w: 2, opts: { color: '#82b8ff' } },
+      { type: 'sensor', name: '초음파(UT)', tip: '비파괴검사 · UT_dB 신호 세기', w: 1.4, opts: { color: '#d672d6' } },
+      { type: 'panel', name: '체크리스트 판정', tip: '① 폭 ② 거칠기 ③ 초음파 ④ 오븐 온도 — 어기면 유형 이름', w: 1.6 },
+      { type: 'packer', name: '라벨 기록', tip: '기준 판 · 판정자 · 측정값을 같은 줄에', w: 2.6 },
+    ], { x0: -17, z: 1.2, colors: ['#9aa5aa', '#c9d6d8', '#dfe6e8', '#5ee39c'], speed: .03, items: 12 });
+    [['정상 967', '#5ee39c', 8], ['불량 33', '#f0604d', 12]].forEach(b => { api.box(2.6, 1.6, 2, b[1], { x: b[2], z: 5.4, y: .8, tip: `<b>${b[0]}</b> · 불량품 판정 데이터 1,000개` }); api.label(b[0], { x: b[2], y: 2.4, z: 5.4, size: .5 }); });
+    const H = (window.D11 && window.D11.hist) || []; const hg = api.group({ x: -12, z: -7.5 }); const mx = Math.max(1, ...H);
+    H.forEach((v, i) => { const x = 4.6 + i * .02, out = x < 4.75 - 1e-9 || x >= 5.25 - 1e-9; api.box(.5, .1 + v / mx * 4, .6, out ? '#f0604d' : '#82b8ff', { parent: hg, x: i * .55, y: (.1 + v / mx * 4) / 2, tip: `폭 ${x.toFixed(2)}~${(x + .02).toFixed(2)} mm · ${v}개` }); });
+    api.label('부품 폭 분포 · 빨강 = 가정한 규격 밖 28개 · Cpk 0.69', { parent: hg, x: H.length * .27, y: 5.4, size: .55 });
+    await api.chars([{ key: 'doctor', x: -2, z: 6.4, ry: -.2, pose: 'explain' }, { key: 'haru', x: -3.8, z: 6.7, pose: 'hold' }, { key: 'fruitfly', x: 4.6, z: -3, ry: -.6, pose: 'think' }, { key: 'jupanbot', x: 15, z: 2, ry: -1.2, pose: 'cheer' }, { key: 'sia', x: 14, z: 6.2, pose: 'referee' }, { key: 'moa', x: 15.6, z: 6.5, pose: 'hold' }, ...crowd(-17, 6.5)]);
+  },
+
+  // 12~14주차 · H빔 라인 (가상 공장 한빛금속) + 문서 게시판
+  async w12(api, stage) { return hbeam(api, stage, 12); },
+  async w13(api, stage) { return hbeam(api, stage, 13); },
+  async w14(api, stage) { return hbeam(api, stage, 14); },
 
   // 부록 A · 공장 자재창고 = 데이터 창고
   async appA(api, stage) {

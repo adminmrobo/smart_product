@@ -1,0 +1,35 @@
+{
+ "title": "강도 1 MPa의 값은 얼마인가? — 시멘트 2,000배치로 찾은 가장 싼 배합과 그 한계",
+ "number": "w09-R",
+ "series": "스마트 제조 연구실",
+ "about": [
+  "lab:claim/sm-w09-finding"
+ ],
+ "basedOn": [
+  "ahn2026smw09r"
+ ],
+ "educationalLevel": "입문",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-13",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/smart_product/weeks/w09/practice.html",
+ "registry": "KG_00_registry 0.2",
+ "learningResourceType": "finding report",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 강도 1 MPa의 값은 얼마인가? — 시멘트 2,000배치로 찾은 가장 싼 배합과 그 한계. 스마트 제조 연구실 w09-R, v1.0."
+}

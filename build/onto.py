@@ -4,10 +4,12 @@
 """
 import json, os, re, subprocess, sys, importlib.util
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
-TOOLS = sys.argv[1]
+TOOLS = sys.argv[1] if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]) else os.path.join(ROOT, 'kg')
+ONLY = [a for a in sys.argv[1:] if not os.path.isdir(a)]
 sys.path.insert(0, HERE)
 import build as B
-DATE = '2026-11-13'; SITE = B.SITE
+DATE = '2026-11-13'
+DATE_NEW = {'w09': '2026-12-13', 'w10': '2026-12-13', 'w11': '2026-12-13', 'w12': '2026-12-13', 'w13': '2026-12-13', 'w14': '2026-12-13'}; SITE = B.SITE
 strip = lambda s: re.sub(r'<[^>]+>', '', s or '').strip()
 first = lambda s: (re.split(r'(?<=[.다요])\s', strip(s)) or [''])[0][:160]
 
@@ -103,14 +105,21 @@ def run(page_rel, kg, refs, mt, tag):
     open(orig, 'w', encoding='utf-8').write(open(page, encoding='utf-8').read())
     subprocess.run([sys.executable, os.path.join(TOOLS, 'retrofit.py'), orig, '--kg', os.path.join(d, 'kg.json'), '--refs', os.path.join(d, 'refs.json'),
                     '--meta', os.path.join(d, 'meta.json'), '--js', '../../assets/kgx.js', '-o', page], check=True, cwd=TOOLS, stdout=subprocess.DEVNULL)
-    r = subprocess.run([sys.executable, os.path.join(TOOLS, 'check.py'), orig, page, '--report', os.path.join(d, 'check_report.md')], cwd=TOOLS, capture_output=True, text=True)
+    ck = os.path.join(TOOLS, 'check.py')
+    if os.path.exists(ck):
+        r = subprocess.run([sys.executable, ck, orig, page, '--report', os.path.join(d, 'check_report.md')], cwd=TOOLS, capture_output=True, text=True)
+        msg = f'check exit {r.returncode}'
+    else:
+        msg = 'check.py 없음 (건너뜀)'
     os.remove(orig)
-    print(tag, 'nodes', len(kg['nodes']), 'edges', len(kg['edges']), '| check exit', r.returncode, (r.stdout.strip().splitlines() or [''])[-1][:120])
+    print(tag, 'nodes', len(kg['nodes']), 'edges', len(kg['edges']), '|', msg)
 
 
 if __name__ == '__main__':
     for slug, num, title, sec, st in B.CHAPTERS:
         if st != 'built': continue
+        if ONLY and slug not in ONLY: continue
+        globals()['DATE'] = DATE_NEW.get(slug, '2026-11-13')
         m = B.load(slug)
         run(f'weeks/{slug}/index.html', *chapter_kg(m, slug), slug)
         if hasattr(m, 'RP'): run(f'weeks/{slug}/practice.html', *report_kg(m, slug), slug + '-practice')
