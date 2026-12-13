@@ -110,7 +110,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="./assets/lab.js"></script>
 <script type="module">
 import { mount } from './assets/sf3d.js';
-import { scenes } from './assets/scenes.js';
+import { scenes } from './assets/scenes.js?v=b20771d9';
 const st = document.getElementById('campus');
 mount(st, api => scenes.hub(api, st), { cam: [0, 25, 37], target: [0, 0, 1.5], ground: 70, maxD: 90 });
 </script><!-- lab-kg:script -->

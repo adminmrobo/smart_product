@@ -50,6 +50,11 @@ SLOT_PLAN = {
 }
 
 
+def ver(f):
+    import hashlib
+    return hashlib.md5(open(os.path.join(HERE, '..', 'assets', f), 'rb').read()).hexdigest()[:8]
+
+
 def load(name):
     p = os.path.join(HERE, 'content', name + '.py')
     spec = importlib.util.spec_from_file_location(name, p)
@@ -253,7 +258,7 @@ def render_chapter(CH):
     out.append(f'<script src="{root}assets/lab.js"></script>')
     out.append(f'''<script type="module">
 import {{ mount }} from '{root}assets/sf3d.js';
-import {{ scenes }} from '{root}assets/scenes.js';
+import {{ scenes }} from '{root}assets/scenes.js?v={ver("scenes.js")}';
 const st = document.getElementById('stage');
 mount(st, api => scenes['{CH["slug"]}'](api, st), {json.dumps(CH.get("scene_opts", {}))});
 </script>''')
@@ -419,7 +424,7 @@ def render_hub():
 <script src="{root}assets/lab.js"></script>
 <script type="module">
 import {{ mount }} from './assets/sf3d.js';
-import {{ scenes }} from './assets/scenes.js';
+import {{ scenes }} from './assets/scenes.js?v={ver("scenes.js")}';
 const st = document.getElementById('campus');
 mount(st, api => scenes.hub(api, st), {{ cam: [0, 25, 37], target: [0, 0, 1.5], ground: 70, maxD: 90 }});
 </script></body></html>'''
