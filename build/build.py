@@ -33,7 +33,7 @@ CHAPTERS = [
     ('w12', '12', '문서 자동화 ① 생산일보·점검일지', 'SECTION 4 · 자동화', 'built'),
     ('w13', '13', '문서 자동화 ② 품질보고서·시정조치', 'SECTION 4 · 자동화', 'built'),
     ('w14', '14', '작업지시서·SOP 자동 생성', 'SECTION 4 · 자동화', 'built'),
-    ('w15', '15', 'REVIEW — 공정 자동화와 기말 제출', 'REVIEW', 'slot'),
+    ('w15', '15', 'REVIEW — 문서 자동화 프롬프트 실습 과제 세트', 'REVIEW', 'built'),
     ('appA', 'A', '부록 A · 데이터 창고', '부록', 'built'),
     ('appB', 'B', '부록 B · 프롬프트 공구함', '부록', 'built'),
 ]
@@ -367,10 +367,10 @@ def render_slot(slug, num, title, sec):
 
 
 FACTORY = {'w01': '사출성형 A라인', 'w02': '케이블 하네스 조립', 'w03': '빙과·호빵 식품 공장', 'w04': '금속 판재 경화·검사', 'w05': 'CNC 밀링 가공 셀', 'w06': '면류 공장·물류',
-           'w07': '기어 가공 라인', 'w08': 'SMT 전자부품 실장 라인', 'w09': '시멘트 공장', 'w10': '대형 기어 공장·발주', 'w11': '부품 검사실·비파괴검사', 'w12': 'H빔 라인 · 생산일보', 'w13': 'H빔 라인 · 품질보고서', 'w14': 'H빔 라인 · SOP', 'w15': '(준비 중)',
+           'w07': '기어 가공 라인', 'w08': 'SMT 전자부품 실장 라인', 'w09': '시멘트 공장', 'w10': '대형 기어 공장·발주', 'w11': '부품 검사실·비파괴검사', 'w12': 'H빔 라인 · 생산일보', 'w13': 'H빔 라인 · 품질보고서', 'w14': 'H빔 라인 · SOP', 'w15': 'H빔 라인 · 기말 과제 세트',
            'appA': '자재창고', 'appB': '공무실'}
 SHORT = {'w01': 'OT·스마트 제조', 'w02': '생성형 AI·프롬프트', 'w03': '생산실적 추세', 'w04': '분류·회귀', 'w05': '작업지시서·앱', 'w06': 'REVIEW 1~5주',
-         'w07': '불량 ① 어디서', 'w08': '중간 점검·주제 카드', 'w09': '시멘트 SHAP·원가', 'w10': '기어 수명·발주', 'w11': '판정·라벨링', 'w12': '생산일보', 'w13': '품질보고서·8D', 'w14': '작업지시서·SOP', 'w15': 'REVIEW·기말',
+         'w07': '불량 ① 어디서', 'w08': '중간 점검·주제 카드', 'w09': '시멘트 SHAP·원가', 'w10': '기어 수명·발주', 'w11': '판정·라벨링', 'w12': '생산일보', 'w13': '품질보고서·8D', 'w14': '작업지시서·SOP', 'w15': '기말 과제 세트',
          'appA': '데이터 창고', 'appB': '프롬프트 공구함'}
 
 
@@ -392,15 +392,15 @@ def render_hub():
         pr = (f' · <a href="weeks/{slug}/practice.html">실습 리포트</a>' if prac else '') + (' <a href="weeks/w08/midterm.html">중간고사 안내</a>' if slug == 'w08' else '')
         cards.append(f'<div class="panel" style="margin:0;{"opacity:.6" if status == "slot" else ""}"><div style="display:flex;gap:10px;align-items:center"><div class="hex" style="width:44px;height:50px;font-size:14px;{"background:#4a4f63;color:#ccc" if status == "slot" else "background:#f1b646" if review else "background:#82b8ff" if status == "app" else ""}">{num}</div><div><b><a href="{href}" style="color:var(--text);text-decoration:none">{title}</a></b><div style="font-size:13px;color:var(--muted)">{sec} · {FACTORY[slug]}</div></div></div><p style="margin:8px 0 0;font-size:14px">{tag} {meta}{pr}</p></div>')
     goals = ''.join(f'<li><b>{a}</b> — {b}</li>' for a, b in [('데이터 이해', '생산일보·품질 데이터의 구조를 읽고, 생산량·불량률·OEE의 의미를 설명합니다.'), ('AI 분석', '엑셀 파일을 AI에 올려 정제·집계·추세·원인분석까지 대화만으로 수행합니다.'), ('시각화', '자연어 지시로 차트와 1페이지 대시보드를 만들고, 보고 목적에 맞는 차트를 고릅니다.'), ('문서 자동화', '생산일보·품질보고서·작업지시서·SOP를 표준 프롬프트로 자동 생성합니다.'), ('공정 자동화', '데이터 수집 → AI 분석 → 보고서 발송까지 이어지는 자동 흐름을 1개 구축합니다.'), ('현장 적용', '자신의 공정에 맞는 개선 과제를 정의하고 90일 실행계획으로 제안합니다.')])
-    html_ = f'''{head("스마트 제조 연구실 — 3D로 보는 15주", "스마트 제조(AI212) 15주 강의를 차시마다 다른 3D 공장과 연구실 식구들이 안내하는 해설 사이트. 1~14주 공개, 15주 준비 중.", root, three=True)}
+    html_ = f'''{head("스마트 제조 연구실 — 3D로 보는 15주", "스마트 제조(AI212) 15주 강의를 차시마다 다른 3D 공장과 연구실 식구들이 안내하는 해설 사이트. 1~15주 모두 공개.", root, three=True)}
 <body data-root="{root}">{nav(root, [("#campus", "캠퍼스"), ("#course", "강좌 개요"), ("#chapters", "17개 챕터"), ("#cast", "등장인물")])}
 <header class="hero"><div class="wrap">
 <span class="eyebrow">AI212 · 2026-2학기 · 스마트 제조 · 노코딩</span>
 <h1>스마트 제조 연구실 — 3D로 보는 15주</h1>
 <p class="lead">코딩 없이 생성형 AI로 공장 데이터를 분석하고 현장 문서를 자동화합니다. 주차마다 다른 공장(사출·하네스·식품·판재·CNC·면류·기어·SMT·시멘트·대형 기어·검사실·H빔)이 3D로 서 있고, 연구실 식구들이 그 공정 위에서 안내합니다.</p>
-<div class="stage" id="campus" aria-label="15주 공장 캠퍼스 3D. 주차별 작업장 17개가 컨베이어로 이어져 있고, 1~14주는 불이 켜져 있으며 15주는 준비 중이다. 작업장을 누르면 해당 챕터로 이동한다."><canvas></canvas><div class="hud">3D · 작업장을 누르면 그 주차로 들어갑니다 · 초록 컨베이어 = 공개된 주차</div><div class="hud2" id="hud2"></div></div>
+<div class="stage" id="campus" aria-label="15주 공장 캠퍼스 3D. 주차별 작업장 17개가 컨베이어로 이어져 있고, 1~15주 모두 불이 켜져 있다. 작업장을 누르면 해당 챕터로 이동한다."><canvas></canvas><div class="hud">3D · 작업장을 누르면 그 주차로 들어갑니다 · 초록 컨베이어 = 공개된 주차</div><div class="hud2" id="hud2"></div></div>
 <p style="font-size:13px;color:var(--muted);margin-top:-6px">끌어서 돌리고, 휠·두 손가락으로 확대합니다. 청록 = 공개 · 노랑 = REVIEW · 회색 = 빈 슬롯 · 파랑 = 부록</p>
-<div class="kpis"><div class="kpi g"><b>14 / 15</b><span>공개된 주차 (15주 REVIEW 준비 중)</span></div><div class="kpi a"><b>17</b><span>챕터 (15주 + 부록 2)</span></div><div class="kpi m"><b>{sum(1 for c in chaps if c["status"] != "slot")}</b><span>공개 챕터</span></div><div class="kpi r"><b>{sum(1 for c in chaps if c.get("prac"))}</b><span>실습 리포트 (+ 8주 중간고사 안내)</span></div></div>
+<div class="kpis"><div class="kpi g"><b>15 / 15</b><span>공개된 주차 (15주 = 기말 과제 세트)</span></div><div class="kpi a"><b>17</b><span>챕터 (15주 + 부록 2)</span></div><div class="kpi m"><b>{sum(1 for c in chaps if c["status"] != "slot")}</b><span>공개 챕터</span></div><div class="kpi r"><b>{sum(1 for c in chaps if c.get("prac"))}</b><span>실습 리포트 (+ 8주 중간고사 안내)</span></div></div>
 {talk([("doc", "e08", "어서 오세요. 스마트 제조 연구실입니다. 주차마다 공장이 하나씩 서 있습니다."), ("asst", "e01", "1주 사출성형 라인부터 14주 H빔 라인까지 열려 있어요! 8주에는 중간고사 안내도 있어요."), ("fly", "e09", "15주 REVIEW만 아직 불이 꺼져 있어. 7~14주가 다 모였으니 곧 켤 거야."), ("robo", "e16", "저는 컨베이어 끝까지 달려가겠습니다!")])}
 </div></header><main>
 <section id="course"><div class="wrap"><h2>강좌 개요</h2>

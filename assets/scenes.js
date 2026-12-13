@@ -13,7 +13,7 @@ const rng = s => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 
 // 12~14주 공용 · H빔 라인 (한빛금속, 가상) — 절단·용접 3대·도장 건조 오븐·검사·출하 + 주차별 게시판
 async function hbeam(api, stage, wk) {
-  const T = { 12: 'H빔 라인 · 생산일보와 점검일지', 13: 'H빔 라인 · 품질보고서와 8D', 14: 'H빔 라인 · 작업지시서와 SOP' }[wk];
+  const T = { 12: 'H빔 라인 · 생산일보와 점검일지', 13: 'H빔 라인 · 품질보고서와 8D', 14: 'H빔 라인 · 작업지시서와 SOP', 15: 'H빔 라인 · 문서 자동화 과제 세트' }[wk];
   wall(api, { title: '한빛금속(가상) ' + T, len: 50 });
   processLine(api, [
     { type: 'cutter', name: '절단', tip: 'H빔 소재 절단', w: 2 },
@@ -27,12 +27,15 @@ async function hbeam(api, stage, wk) {
   if (wk === 12) { bars = [['08', 15], ['09', 16], ['10', 14], ['11', 15], ['12', 0], ['13', 9], ['14', 8], ['15', 13], ['16', 15]]; title = '12/11 주간조 시간대별 생산(본) · 13~15시 오븐 168°C'; }
   if (wk === 13) { bars = [['도장', 24], ['용접', 15], ['치수', 9], ['스크래치', 7], ['기타', 4]]; title = '주간 NG 59본 파레토 · 도장 두께 부족 40.7%'; }
   if (wk === 14) { bars = [['기본 능력', 240], ['노즐 청소', -10], ['용접 3호', -3.3], ['가용', 226.7], ['계획', 226]]; title = '능력 계산(본) · 여유 0.7본 ⚠'; }
+  if (wk === 15) { bars = [['과제1', 10], ['과제2', 10], ['과제3', 15], ['과제4', 20], ['과제5', 15], ['과제6', 20], ['과제7', 10]]; title = '과제 일곱 개 배점 예시(점) · 합 100'; }
   const mx = Math.max(...bars.map(b => Math.abs(b[1])));
-  bars.forEach((b, i) => { const h = Math.max(.08, Math.abs(b[1]) / mx * 4); const c = b[1] < 0 ? '#f0604d' : (wk === 12 && (b[0] === '13' || b[0] === '14')) || (wk === 13 && i === 0) ? '#f1b646' : '#2bb3a8';
+  bars.forEach((b, i) => { const h = Math.max(.08, Math.abs(b[1]) / mx * 4); const c = b[1] < 0 ? '#f0604d' : (wk === 12 && (b[0] === '13' || b[0] === '14')) || (wk === 13 && i === 0) || (wk === 15 && b[1] === 20) ? '#f1b646' : '#2bb3a8';
     api.box(1, h, 1, c, { parent: g, x: i * 1.35, y: h / 2, tip: `<b>${b[0]}</b> · ${b[1]}` }); api.label(b[0], { parent: g, x: i * 1.35, y: h + .5, size: .4, bg: 'none' }); });
   api.label(title, { parent: g, x: (bars.length - 1) * .67, y: 5.5, size: .55 });
-  const DOCS = { 12: ['생산일보', '점검일지'], 13: ['품질 주간보고', '8D 시정조치'], 14: ['작업지시서', 'SOP-07', '현장 게시 한 장'] }[wk];
-  DOCS.forEach((d, i) => { const x = 8 + i * 3.2; api.box(2.6, 3.2, .12, '#f3efe2', { x, y: 3, z: -8.7, tip: `<b>${d}</b> · AI 초안 → 사람 검수 → 결재` }); api.label(d, { x, y: 4.2, z: -8.5, size: .45, bg: 'none', color: '#1d1d1d' }); for (let k = 0; k < 4; k++) api.box(2, .08, .02, '#9aa5aa', { x, y: 3.4 - k * .45, z: -8.62 }); });
+  const DOCS = { 12: ['생산일보', '점검일지'], 13: ['품질 주간보고', '8D 시정조치'], 14: ['작업지시서', 'SOP-07', '현장 게시 한 장'], 15: ['생산일보', '점검일지', '주간보고', '8D', '작업지시서', 'SOP-07'] }[wk];
+  const DX = wk === 15 ? 2.85 : 3.2, D0 = wk === 15 ? 6 : 8;
+  DOCS.forEach((d, i) => { const x = D0 + i * DX; api.box(wk === 15 ? 2.3 : 2.6, 3.2, .12, '#f3efe2', { x, y: 3, z: -8.7, tip: wk === 15 ? `<b>과제 ${i + 1} · ${d}</b> · 약한 프롬프트 vs 표준 프롬프트 → 검수 기록표` : `<b>${d}</b> · AI 초안 → 사람 검수 → 결재` }); api.label(d, { x, y: 4.2, z: -8.5, size: .45, bg: 'none', color: '#1d1d1d' }); for (let k = 0; k < 4; k++) api.box(wk === 15 ? 1.8 : 2, .08, .02, '#9aa5aa', { x, y: 3.4 - k * .45, z: -8.62 }); if (wk === 15 && i < DOCS.length - 1) api.box(.5, .12, .12, '#f1b646', { x: x + DX / 2, y: 3, z: -8.6 }); });
+  if (wk === 15) ['트리거', 'AI 처리', '사람 검수', '전달'].forEach((t, i) => { const x = 8 + i * 3.6; api.box(2.8, .9, .9, i === 2 ? '#f1b646' : '#2bb3a8', { x, y: .45, z: -5.8, tip: `<b>과제 7 · ${t}</b>` + (i === 2 ? ' — 전달 앞에 반드시' : '') }); api.label(t, { x, y: 1.5, z: -5.8, size: .45 }); if (i < 3) api.box(.7, .1, .2, '#9aa5aa', { x: x + 1.8, y: .45, z: -5.8 }); });
   await api.chars([{ key: 'doctor', x: 3, z: 6.4, ry: -.3, pose: 'explain' }, { key: 'haru', x: 1.2, z: 6.7, pose: 'hold' }, { key: 'fruitfly', x: 9, z: -4.4, ry: Math.PI * .9, pose: 'think' }, { key: 'jupanbot', x: -4, z: -3.6, ry: .8, pose: 'cheer' }, { key: 'sia', x: 12, z: 5.6, pose: 'referee' }, { key: 'moa', x: 13.6, z: 5.9, pose: 'hold' }, ...crowd(-17, 6.5)]);
 }
 
@@ -322,6 +325,7 @@ export const scenes = {
   async w12(api, stage) { return hbeam(api, stage, 12); },
   async w13(api, stage) { return hbeam(api, stage, 13); },
   async w14(api, stage) { return hbeam(api, stage, 14); },
+  async w15(api, stage) { return hbeam(api, stage, 15); },
 
   // 부록 A · 공장 자재창고 = 데이터 창고
   async appA(api, stage) {

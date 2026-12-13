@@ -1,0 +1,661 @@
+{
+ "version": "1.0",
+ "page": "w15",
+ "nodes": [
+  {
+   "id": "lab:work/ahn2026smw15",
+   "type": "Work",
+   "label": {
+    "ko": "안상선 (2026) 스마트 제조 15 강의 자료",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#kgx",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w15-01",
+   "type": "Concept",
+   "label": {
+    "ko": "과제 세트 한눈에 — 문서 여섯 개와 흐름 하나",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "과제 1~6은 12~14주에 본 문서를 하나씩 만들고, 과제 7은 그 여섯 개를 하나의 흐름으로 잇습니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w15-01-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "이 과제 점수의 중심은?",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#q-sec-15-1",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w15-02",
+   "type": "Concept",
+   "label": {
+    "ko": "모든 과제에 공통 — 두 번 돌리고, 다섯 가지를 낸다",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "과제마다"
+   }
+  },
+  {
+   "id": "lab:limit/sm-w15-02",
+   "type": "Limitation",
+   "label": {
+    "ko": "같은 프롬프트도 AI 종류·버전·날짜에 따라 초안이 달라집니다. 그래서 정답 초안은 없고, 아래 「자기 점검」 숫자와 채점 포인트로 검수가 맞았",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-2",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "같은 프롬프트도 AI 종류·버전·날짜에 따라 초안이 달라집니다. 그래서 정답 초안은 없고, 아래 「자기 점검」 숫자와 채점 포인트로 검수가 맞았는지 봅니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w15-02-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "초안 B를 받은 뒤 가장 먼저 할 일은?",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#q-sec-15-2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w15-03",
+   "type": "Concept",
+   "label": {
+    "ko": "과제 1 · 생산일보 — 12/11 주간조",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "자료: 꾸러미 「과제 1」 — 시간대별 실적표(점심 포함 9행), 교대 메모 네 줄(10:20 용접기 3호 와이어 교체, 13:20경 오븐 온도 하강, 13:20~14:40 감속 운전, 14:40 버너 2번 노즐 청소), 오븐 평소 값 여섯 개."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w15-03-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "오븐 정상 범위를 프롬프트에 직접 넣지 않고 「평소 값 여섯 개로 계산하라」고 시키면?",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#q-sec-15-3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w15-04",
+   "type": "Concept",
+   "label": {
+    "ko": "과제 2 · 설비 점검일지 — 손글씨 메모",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "자료: 꾸러미 「과제 2」 — 설비 아홉 줄 메모."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w15-04-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "「배기팬 소리 조금 남」의 결과값은?",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#q-sec-15-4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w15-05",
+   "type": "Concept",
+   "label": {
+    "ko": "과제 3 · 품질 주간보고 — 그리고 함정 3-B",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "자료: 꾸러미 「과제 3」 — 12/8~12/12 일별 검사·NG와 유형별 건수."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w15-05-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "함정 3-B에서 AI가 멈추지 않고 보고서를 썼다면 과제 점수는?",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#q-sec-15-5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w15-06",
+   "type": "Concept",
+   "label": {
+    "ko": "과제 4 · 8D 시정조치 — A건설 클레임",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "자료: 꾸러미 「과제 4」 — A건설 자재팀 클레임(12/18 수신, 로트 HB-1211-03 30본 중 4본 도장 박리·녹, 7일 안에 회신 요청)과 내부 조사 메모(12/11 13~16시 생산분 9 + 8 + 13본, 도막 샘플 62 · 68 · 71 · 84 · 86µm, 버너 2"
+   }
+  },
+  {
+   "id": "lab:limit/sm-w15-06",
+   "type": "Limitation",
+   "label": {
+    "ko": "도막 평균 74.2µm는 샘플 다섯 개의 단순 평균입니다. 샘플 다섯 개로 로트 전체를 말할 수 없으므로 8D에서는 「샘플 5개 중 3개 기준 ",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "도막 평균 74.2µm는 샘플 다섯 개의 단순 평균입니다. 샘플 다섯 개로 로트 전체를 말할 수 없으므로 8D에서는 「샘플 5개 중 3개 기준 미달」처럼 개수로 쓰는 편이 안전합니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w15-06-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "「도막 두께를 2시간마다 1회 재고, 오븐 이탈 시 추가 측정 규정이 없음」은 D4의 무엇인가?",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#q-sec-15-6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w15-07",
+   "type": "Concept",
+   "label": {
+    "ko": "과제 5 · 작업지시서 — 여유 0.7본",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-7",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "자료: 꾸러미 「과제 5」 — H-300x300 12m 80본(12/20, 도장 2회, A건설), H-200x200 10m 120본(12/23, B철강), 재작업 HB-1211-03 나머지 26본(12/20, A건설)."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w15-07-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "재작업 26본을 노즐 청소 앞에 배치하면?",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#q-sec-15-7",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w15-08",
+   "type": "Concept",
+   "label": {
+    "ko": "과제 6 · SOP-07과 현장 게시용 한 장 — 안전 문장 네 개",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-8",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "자료: 꾸러미 「과제 6」 — 18년 경력 보전 반장의 버너 노즐 청소 구술."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w15-08-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "구술에 없는 「점화 전 가스 메인 밸브를 다시 연다」 단계는?",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#q-sec-15-8",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w15-09",
+   "type": "Concept",
+   "label": {
+    "ko": "과제 7 · 문서 흐름 잇기와 자동 리포트 워크플로우",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-9",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "두 가지를 냅니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w15-09-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "워크플로우에서 사람 검수가 들어갈 자리는?",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#q-sec-15-9",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  },
+  {
+   "id": "lab:concept/sm-w15-10",
+   "type": "Concept",
+   "label": {
+    "ko": "7~14주 다시 보기 — 과제에서 쓰는 것들",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#sec-15-10",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": [],
+   "domain": [
+    "ai",
+    "mfg"
+   ],
+   "definition": {
+    "ko": "7~11주가 「숫자로 판단하기」였다면, 12~15주는 「그 판단을 문서로 남기고, 남긴 문서를 사람이 책임지기」입니다."
+   }
+  },
+  {
+   "id": "lab:quiz/sm-w15-10-1",
+   "type": "QuizItem",
+   "label": {
+    "ko": "7~15주를 한 줄로 이으면?",
+    "en": ""
+   },
+   "page": "w15",
+   "anchor": "#q-sec-15-10",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/sm-w15-01",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w15",
+   "anchor": "#sec-15-1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-01",
+   "p": "lab:derivedFrom",
+   "o": "lab:work/ahn2026smw15",
+   "anchor": "#sec-15-1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w15-01-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w15-01",
+   "anchor": "#q-sec-15-1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-02",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w15",
+   "anchor": "#sec-15-2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-01",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w15-02",
+   "anchor": "#sec-15-2",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w15-02",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w15-02",
+   "anchor": "#sec-15-2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w15-02-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w15-02",
+   "anchor": "#q-sec-15-2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-03",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w15",
+   "anchor": "#sec-15-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-02",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w15-03",
+   "anchor": "#sec-15-3",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w15-03-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w15-03",
+   "anchor": "#q-sec-15-3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-04",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w15",
+   "anchor": "#sec-15-4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-03",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w15-04",
+   "anchor": "#sec-15-4",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w15-04-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w15-04",
+   "anchor": "#q-sec-15-4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-05",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w15",
+   "anchor": "#sec-15-5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-04",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w15-05",
+   "anchor": "#sec-15-5",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w15-05-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w15-05",
+   "anchor": "#q-sec-15-5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-06",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w15",
+   "anchor": "#sec-15-6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-05",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w15-06",
+   "anchor": "#sec-15-6",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/sm-w15-06",
+   "p": "lab:hasLimitation",
+   "o": "lab:limit/sm-w15-06",
+   "anchor": "#sec-15-6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:quiz/sm-w15-06-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w15-06",
+   "anchor": "#q-sec-15-6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-07",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w15",
+   "anchor": "#sec-15-7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-06",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w15-07",
+   "anchor": "#sec-15-7",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w15-07-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w15-07",
+   "anchor": "#q-sec-15-7",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-08",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w15",
+   "anchor": "#sec-15-8",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-07",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w15-08",
+   "anchor": "#sec-15-8",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w15-08-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w15-08",
+   "anchor": "#q-sec-15-8",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-09",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w15",
+   "anchor": "#sec-15-9",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-08",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w15-09",
+   "anchor": "#sec-15-9",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w15-09-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w15-09",
+   "anchor": "#q-sec-15-9",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-10",
+   "p": "lab:broader",
+   "o": "lab:topic/smart-manufacturing-w15",
+   "anchor": "#sec-15-10",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/sm-w15-09",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/sm-w15-10",
+   "anchor": "#sec-15-10",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:quiz/sm-w15-10-1",
+   "p": "lab:assesses",
+   "o": "lab:concept/sm-w15-10",
+   "anchor": "#q-sec-15-10",
+   "confidence": "high"
+  }
+ ]
+}

@@ -9,7 +9,7 @@ ONLY = [a for a in sys.argv[1:] if not os.path.isdir(a)]
 sys.path.insert(0, HERE)
 import build as B
 DATE = '2026-11-13'
-DATE_NEW = {'w09': '2026-12-13', 'w10': '2026-12-13', 'w11': '2026-12-13', 'w12': '2026-12-13', 'w13': '2026-12-13', 'w14': '2026-12-13'}; SITE = B.SITE
+DATE_NEW = {'w09': '2026-12-13', 'w10': '2026-12-13', 'w11': '2026-12-13', 'w12': '2026-12-13', 'w13': '2026-12-13', 'w14': '2026-12-13', 'w15': '2026-12-13'}; SITE = B.SITE
 strip = lambda s: re.sub(r'<[^>]+>', '', s or '').strip()
 first = lambda s: (re.split(r'(?<=[.다요])\s', strip(s)) or [''])[0][:160]
 
